@@ -11,8 +11,10 @@ import {
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Home, LogOut, Settings } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 const pathToTitle: { [key: string]: string } = {
   '/dashboard': 'Dashboard',
@@ -22,11 +24,28 @@ const pathToTitle: { [key: string]: string } = {
   '/dashboard/notes': 'AI-Assisted Notes',
   '/dashboard/decision-support': 'Clinical Decision Support',
   '/dashboard/schedule': 'Scheduling',
+  '/dashboard/user-management': 'User Management',
+  '/patient/medical-records': 'Medical Records',
 };
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [userRole, setUserRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    const role = localStorage.getItem('userRole');
+    setUserRole(role);
+  }, [pathname]);
+
   const title = pathToTitle[pathname] || 'CareNexus';
+
+  const handleLogout = () => {
+    localStorage.removeItem('userRole');
+    router.push('/login');
+  };
+
+  const dashboardPath = userRole === 'patient' ? '/patient' : '/dashboard';
 
   return (
     <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b bg-card px-4 md:px-6">
@@ -46,16 +65,18 @@ export function Header() {
         <DropdownMenuContent className="w-56" align="end">
           <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <Home className="mr-2 h-4 w-4" />
-            <span>Dashboard</span>
-          </DropdownMenuItem>
+          <Link href={dashboardPath} passHref>
+            <DropdownMenuItem>
+              <Home className="mr-2 h-4 w-4" />
+              <span>Dashboard</span>
+            </DropdownMenuItem>
+          </Link>
           <DropdownMenuItem>
             <Settings className="mr-2 h-4 w-4" />
             <span>Settings</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={handleLogout}>
             <LogOut className="mr-2 h-4 w-4" />
             <span>Log out</span>
           </DropdownMenuItem>
