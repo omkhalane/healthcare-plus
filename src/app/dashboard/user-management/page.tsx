@@ -8,8 +8,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { MoreHorizontal, UserPlus } from "lucide-react";
 
 const users = [
+  { id: 1, name: 'Dr. James Chen', email: 'james.chen@clinic.com', role: 'Doctor', status: 'Active' },
   { id: 2, name: 'Alexandra Miles', email: 'alex.miles@example.com', role: 'Patient', status: 'Active' },
   { id: 3, name: 'Admin User', email: 'admin@clinic.com', role: 'Admin', status: 'Active' },
+  { id: 4, name: 'John Doe', email: 'john.doe@example.com', role: 'Patient', status: 'Inactive' },
 ];
 
 export default function UserManagementPage() {
