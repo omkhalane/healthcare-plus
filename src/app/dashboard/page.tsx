@@ -1,24 +1,54 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { AlertCircle, ArrowUpRight, Calendar, UserPlus } from "lucide-react";
+'use client';
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { AlertCircle, ArrowUpRight, Calendar, Check, Plus, Trash2, UserPlus } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
-const patients = [
-  { name: "Liam Johnson", email: "liam@example.com", status: "New", lastVisit: "2023-06-23" },
-  { name: "Olivia Smith", email: "olivia@example.com", status: "Follow-up", lastVisit: "2023-06-20" },
-  { name: "Noah Williams", email: "noah@example.com", status: "Stable", lastVisit: "2023-06-18" },
-  { name: "Emma Brown", email: "emma@example.com", status: "At Risk", lastVisit: "2023-06-22" },
+const initialPatients = [
+  { name: 'Liam Johnson', email: 'liam@example.com', status: 'New', lastVisit: '2023-06-23' },
+  { name: 'Olivia Smith', email: 'olivia@example.com', status: 'Follow-up', lastVisit: '2023-06-20' },
+  { name: 'Noah Williams', email: 'noah@example.com', status: 'Stable', lastVisit: '2023-06-18' },
+  { name: 'Emma Brown', email: 'emma@example.com', status: 'At Risk', lastVisit: '2023-06-22' },
 ];
 
-const tasks = [
-    { description: "Review lab results for Olivia Smith", due: "Today" },
-    { description: "Follow up with Emma Brown about medication", due: "Tomorrow" },
-    { description: "Prepare notes for new patient Liam Johnson", due: "Today" },
-]
+const initialTasks = [
+  { id: 1, description: 'Review lab results for Olivia Smith', due: 'Today', completed: false },
+  { id: 2, description: 'Follow up with Emma Brown about medication', due: 'Tomorrow', completed: false },
+  { id: 3, description: 'Prepare notes for new patient Liam Johnson', due: 'Today', completed: true },
+];
 
 export default function DashboardPage() {
+  const [patients] = useState(initialPatients);
+  const [tasks, setTasks] = useState(initialTasks);
+  const [newTask, setNewTask] = useState('');
+
+  const handleAddTask = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newTask.trim() === '') return;
+    const newTaskItem = {
+      id: Date.now(),
+      description: newTask,
+      due: 'Today',
+      completed: false,
+    };
+    setTasks([newTaskItem, ...tasks]);
+    setNewTask('');
+  };
+
+  const toggleTask = (id: number) => {
+    setTasks(tasks.map(task => (task.id === id ? { ...task, completed: !task.completed } : task)));
+  };
+
+  const clearCompleted = () => {
+    setTasks(tasks.filter(task => !task.completed));
+  };
+
   return (
     <div className="grid gap-6">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -66,15 +96,15 @@ export default function DashboardPage() {
       <div className="grid lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center">
-             <div className="grid gap-2">
-                <CardTitle>Recent Patients</CardTitle>
-             </div>
-             <Button asChild size="sm" className="ml-auto gap-1">
-                <a href="#">
-                   View All
-                   <ArrowUpRight className="h-4 w-4" />
-                </a>
-             </Button>
+            <div className="grid gap-2">
+              <CardTitle>Recent Patients</CardTitle>
+            </div>
+            <Button asChild size="sm" className="ml-auto gap-1">
+              <a href="#">
+                View All
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </Button>
           </CardHeader>
           <CardContent>
             <Table>
@@ -86,7 +116,7 @@ export default function DashboardPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {patients.map((patient) => (
+                {patients.map(patient => (
                   <TableRow key={patient.name}>
                     <TableCell>
                       <div className="font-medium">{patient.name}</div>
@@ -103,20 +133,61 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
         <Card>
-           <CardHeader>
-             <CardTitle>My Tasks</CardTitle>
-           </CardHeader>
-           <CardContent className="grid gap-4">
-              {tasks.map((task, index) => (
-                  <div key={index} className="flex items-start gap-4">
-                     <div className="flex-1">
-                        <p className="text-sm font-medium">{task.description}</p>
-                        <p className="text-sm text-muted-foreground">Due: {task.due}</p>
-                     </div>
-                     <Button variant="outline" size="sm">View</Button>
+          <CardHeader>
+            <CardTitle>My Tasks</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <form onSubmit={handleAddTask} className="flex items-center gap-2">
+              <Input
+                placeholder="Add a new task..."
+                value={newTask}
+                onChange={e => setNewTask(e.target.value)}
+              />
+              <Button type="submit" size="icon">
+                <Plus className="h-4 w-4" />
+              </Button>
+            </form>
+            <Separator />
+            <div className="space-y-2 max-h-60 overflow-y-auto pr-2">
+              {tasks.length > 0 ? (
+                tasks.map(task => (
+                  <div
+                    key={task.id}
+                    className="flex items-center gap-3 p-2 rounded-md hover:bg-muted/50 cursor-pointer"
+                    onClick={() => toggleTask(task.id)}
+                  >
+                    <div
+                      className={cn(
+                        'h-5 w-5 rounded-sm border-2 flex items-center justify-center shrink-0',
+                        task.completed ? 'bg-primary border-primary text-primary-foreground' : 'border-muted-foreground'
+                      )}
+                    >
+                      {task.completed && <Check className="h-4 w-4" />}
+                    </div>
+                    <div className="flex-1">
+                      <p className={cn('text-sm font-medium', task.completed && 'line-through text-muted-foreground')}>
+                        {task.description}
+                      </p>
+                      <p className="text-xs text-muted-foreground">Due: {task.due}</p>
+                    </div>
                   </div>
-              ))}
-           </CardContent>
+                ))
+              ) : (
+                <p className="text-sm text-muted-foreground text-center py-4">No pending tasks.</p>
+              )}
+            </div>
+          </CardContent>
+          {tasks.some(t => t.completed) && (
+            <>
+              <Separator />
+              <div className="p-4 pt-2">
+                <Button variant="outline" size="sm" className="w-full" onClick={clearCompleted}>
+                  <Trash2 className="mr-2 h-4 w-4" />
+                  Clear Completed Tasks
+                </Button>
+              </div>
+            </>
+          )}
         </Card>
       </div>
     </div>
