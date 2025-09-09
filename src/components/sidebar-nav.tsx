@@ -73,13 +73,30 @@ export function SidebarNav() {
     ));
   };
   
-  // This check prevents rendering a sidebar on pages that shouldn't have one, like login.
   const isDashboardOrPatientPage = pathname.startsWith('/dashboard') || pathname.startsWith('/patient');
+
   if (loading || !isDashboardOrPatientPage) {
-    // Return a placeholder or null if still loading or not on a relevant page
-    // On dashboard/patient pages, it's better to show a skeleton or nothing briefly
-    // than to cause layout shifts by returning null.
-    if (!isDashboardOrPatientPage) return null;
+    if (isDashboardOrPatientPage) {
+        // Render a skeleton or nothing to prevent layout shift while loading
+        return (
+             <>
+              <SidebarHeader>
+                <div className="flex items-center gap-2">
+                  <Icons.logo className="h-8 w-8 text-primary" />
+                  <span className="text-xl font-semibold text-primary">CareNexus</span>
+                </div>
+              </SidebarHeader>
+              <SidebarContent />
+              <SidebarFooter>
+                <Button variant="ghost" className="w-full justify-start gap-2">
+                  <LogOut />
+                  <span>Logout</span>
+                </Button>
+              </SidebarFooter>
+            </>
+        )
+    }
+    return null;
   }
 
 
