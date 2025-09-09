@@ -23,8 +23,6 @@ export default function LoginPage() {
   const [role, setRole] = useState('patient');
 
   const handleLogin = () => {
-    // In a real app, you'd handle authentication here.
-    // For this prototype, we'll just store the role and redirect.
     localStorage.setItem('userRole', role);
     toast({
       title: 'Login Successful',
@@ -43,7 +41,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-background to-slate-900">
       <Tabs defaultValue="patient" className="w-[400px]" onValueChange={handleRoleChange}>
         <div className="flex justify-center mb-4">
             <div className="flex items-center gap-2">
@@ -51,7 +49,7 @@ export default function LoginPage() {
                 <h1 className="text-2xl font-bold text-primary">CareNexus</h1>
             </div>
         </div>
-        <TabsList className="grid w-full grid-cols-2">
+        <TabsList className="grid w-full grid-cols-2 bg-muted/50">
           <TabsTrigger value="patient">Patient</TabsTrigger>
           <TabsTrigger value="admin">Admin</TabsTrigger>
         </TabsList>
@@ -74,7 +72,7 @@ export default function LoginPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" onClick={handleLogin}>Login</Button>
+              <Button className="w-full bg-gradient-to-r from-primary to-accent text-white" onClick={handleLogin}>Login</Button>
             </CardFooter>
           </Card>
         </TabsContent>
@@ -97,7 +95,7 @@ export default function LoginPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" onClick={handleLogin}>Login</Button>
+              <Button className="w-full bg-gradient-to-r from-primary to-accent text-white" onClick={handleLogin}>Login</Button>
             </CardFooter>
           </Card>
         </TabsContent>

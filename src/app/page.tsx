@@ -25,7 +25,7 @@ const features = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-background to-slate-900">
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
            <Icons.logo className="h-8 w-8 text-primary" />
@@ -41,19 +41,19 @@ export default function Home() {
           <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
             Intelligent Healthcare,
             <br />
-            <span className="text-primary">Centered Around You</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Centered Around You</span>
           </h2>
           <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground">
             CareNexus combines AI-powered assistance with comprehensive care tools to empower patients and support clinicians.
           </p>
           <div className="mt-8">
-            <Button size="lg" asChild>
+            <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white">
               <Link href="/dashboard">Get Started</Link>
             </Button>
           </div>
         </section>
 
-        <section id="features" className="bg-card py-20">
+        <section id="features" className="bg-transparent py-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h3 className="text-3xl font-bold">A New Standard of Care</h3>
@@ -63,7 +63,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {features.map((feature) => (
-                <Card key={feature.title} className="text-center border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <Card key={feature.title} className="text-center border-border hover:border-primary transition-colors duration-300 transform hover:-translate-y-2">
                   <CardHeader>
                     <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center">
                       {feature.icon}
@@ -117,7 +117,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-card py-6">
+      <footer className="bg-transparent py-6">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} CareNexus. All rights reserved.</p>
         </div>
