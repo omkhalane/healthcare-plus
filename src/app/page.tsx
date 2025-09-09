@@ -25,7 +25,7 @@ const features = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-background to-slate-900">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
            <Icons.logo className="h-8 w-8 text-primary" />
@@ -47,7 +47,7 @@ export default function Home() {
             CareNexus combines AI-powered assistance with comprehensive care tools to empower patients and support clinicians.
           </p>
           <div className="mt-8">
-            <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white">
+            <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
               <Link href="/dashboard">Get Started</Link>
             </Button>
           </div>
@@ -63,7 +63,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {features.map((feature) => (
-                <Card key={feature.title} className="text-center border-border hover:border-primary transition-colors duration-300 transform hover:-translate-y-2">
+                <Card key={feature.title} className="text-center bg-white/60 backdrop-blur-sm border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl">
                   <CardHeader>
                     <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center">
                       {feature.icon}

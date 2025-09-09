@@ -41,7 +41,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-background to-slate-900">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       <Tabs defaultValue="patient" className="w-[400px]" onValueChange={handleRoleChange}>
         <div className="flex justify-center mb-4">
             <div className="flex items-center gap-2">
@@ -54,7 +54,7 @@ export default function LoginPage() {
           <TabsTrigger value="admin">Admin</TabsTrigger>
         </TabsList>
         <TabsContent value="patient">
-          <Card>
+          <Card className="bg-white/60 backdrop-blur-sm">
             <CardHeader>
               <CardTitle>Patient Login</CardTitle>
               <CardDescription>
@@ -77,7 +77,7 @@ export default function LoginPage() {
           </Card>
         </TabsContent>
         <TabsContent value="admin">
-          <Card>
+          <Card className="bg-white/60 backdrop-blur-sm">
             <CardHeader>
               <CardTitle>Admin Login</CardTitle>
               <CardDescription>

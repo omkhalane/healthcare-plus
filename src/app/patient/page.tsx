@@ -37,7 +37,7 @@ export default function PatientPortalPage() {
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <Card className="bg-primary text-primary-foreground">
+        <Card className="bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg">
           <CardHeader>
             <CardTitle>Next Appointment</CardTitle>
             <CardDescription className="text-primary-foreground/80">with Dr. Isabella Rodriguez</CardDescription>
