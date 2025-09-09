@@ -31,7 +31,7 @@ export default function Home() {
           <h1 className="text-2xl font-bold text-primary">CareNexus</h1>
         </div>
         <Button asChild>
-          <Link href="/dashboard">Login</Link>
+          <Link href="/login">Login</Link>
         </Button>
       </header>
 

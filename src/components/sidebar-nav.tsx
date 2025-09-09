@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   SidebarContent,
   SidebarHeader,
@@ -29,10 +29,17 @@ import {
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [userRole, setUserRole] = useState<string | null>(null);
+  
+  useEffect(() => {
+    const role = localStorage.getItem('userRole');
+    setUserRole(role);
+  }, [pathname]);
 
   const patientLinks = [
     { href: '/dashboard/patient', label: 'My Dashboard', icon: LayoutDashboard },
@@ -54,6 +61,26 @@ export function SidebarNav() {
 
   const isActive = (href: string) => pathname === href;
 
+  const handleLogout = () => {
+    localStorage.removeItem('userRole');
+    router.push('/login');
+  }
+
+  const renderLinks = (links: any[]) => {
+    return links.map((link) => (
+      <SidebarMenuItem key={link.href}>
+        <Link href={link.href} passHref>
+          <SidebarMenuButton isActive={isActive(link.href)} asChild>
+            <span>
+              <link.icon/>
+              <span>{link.label}</span>
+            </span>
+          </SidebarMenuButton>
+        </Link>
+      </SidebarMenuItem>
+    ))
+  }
+
   return (
     <>
       <SidebarHeader>
@@ -63,63 +90,36 @@ export function SidebarNav() {
         </div>
       </SidebarHeader>
       <SidebarContent>
+        {(!userRole || userRole === 'patient') && (
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center"><User className="mr-2"/>Patient</SidebarGroupLabel>
           <SidebarMenu>
-            {patientLinks.map((link) => (
-              <SidebarMenuItem key={link.href}>
-                <Link href={link.href} passHref>
-                  <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <span>
-                      <link.icon/>
-                      <span>{link.label}</span>
-                    </span>
-                  </SidebarMenuButton>
-                </Link>
-              </SidebarMenuItem>
-            ))}
+            {renderLinks(patientLinks)}
           </SidebarMenu>
         </SidebarGroup>
+        )}
 
+        {(!userRole || userRole === 'clinician') && (
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center"><BriefcaseMedical className="mr-2"/>Clinician</SidebarGroupLabel>
           <SidebarMenu>
-            {clinicianLinks.map((link) => (
-              <SidebarMenuItem key={link.href}>
-                <Link href={link.href} passHref>
-                  <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <span>
-                      <link.icon/>
-                      <span>{link.label}</span>
-                    </span>
-                  </SidebarMenuButton>
-                </Link>
-              </SidebarMenuItem>
-            ))}
+            {renderLinks(clinicianLinks)}
           </SidebarMenu>
         </SidebarGroup>
+        )}
         
+        {(!userRole || userRole === 'admin') && (
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center"><Settings className="mr-2"/>Admin</SidebarGroupLabel>
           <SidebarMenu>
-            {adminLinks.map((link) => (
-               <SidebarMenuItem key={link.href}>
-                <Link href={link.href} passHref>
-                  <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <span>
-                      <link.icon/>
-                      <span>{link.label}</span>
-                    </span>
-                  </SidebarMenuButton>
-                </Link>
-              </SidebarMenuItem>
-            ))}
+            {renderLinks(adminLinks)}
           </SidebarMenu>
         </SidebarGroup>
+        )}
 
       </SidebarContent>
       <SidebarFooter>
-         <Button variant="ghost" className="w-full justify-start gap-2">
+         <Button variant="ghost" className="w-full justify-start gap-2" onClick={handleLogout}>
             <LogOut />
             <span>Logout</span>
          </Button>
