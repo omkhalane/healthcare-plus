@@ -27,7 +27,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={cn("min-h-screen bg-background font-body antialiased", poppins.variable)}>
         <UserRoleProvider>
-          {children}
+          <div className="relative flex min-h-screen flex-col">
+            {children}
+          </div>
         </UserRoleProvider>
         <Toaster />
       </body>
