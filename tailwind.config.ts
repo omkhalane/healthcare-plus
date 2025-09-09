@@ -99,14 +99,36 @@ export default {
         glow: {
           '0%, 100%': { boxShadow: '0 0 5px hsl(var(--primary))' },
           '50%': { boxShadow: '0 0 20px hsl(var(--primary))' },
-        }
+        },
+        'gradient-xy': {
+          '0%, 100%': {
+            'background-size':'400% 400%',
+            'background-position': 'left center'
+          },
+          '50%': {
+            'background-size':'200% 200%',
+            'background-position': 'right center'
+          }
+        },
+        'fade-in-up': {
+            '0%': {
+                opacity: '0',
+                transform: 'translateY(10px)'
+            },
+            '100%': {
+                opacity: '1',
+                transform: 'translateY(0)'
+            },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in': 'fade-in 0.5s ease-out forwards',
         'slide-in-up': 'slide-in-up 0.5s ease-out forwards',
-        'glow': 'glow 1.5s ease-in-out infinite'
+        'glow': 'glow 1.5s ease-in-out infinite',
+        'gradient-xy': 'gradient-xy 15s ease infinite',
+        'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
       },
     },
   },
