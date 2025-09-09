@@ -1,31 +1,126 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar } from "@/components/ui/calendar";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Image from "next/image";
+'use client';
 
-const appointments = [
-  { time: "9:00 AM", patient: "Liam Johnson", type: "New Patient Visit", doctor: "Dr. Chen" },
-  { time: "10:30 AM", patient: "Olivia Smith", type: "Follow-up", doctor: "Dr. Chen" },
-  { time: "11:00 AM", patient: "Noah Williams", type: "Virtual Visit", doctor: "Dr. Rodriguez" },
-  { time: "1:30 PM", patient: "Emma Brown", type: "Annual Physical", doctor: "Dr. Chen" },
-  { time: "2:15 PM", patient: "Ava Jones", type: "Consultation", doctor: "Dr. Rodriguez" },
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar } from '@/components/ui/calendar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Plus, Trash2 } from 'lucide-react';
+
+const initialAppointments = [
+  { id: 1, time: '09:00', patient: 'Liam Johnson', type: 'New Patient Visit', doctor: 'Dr. Chen' },
+  { id: 2, time: '10:30', patient: 'Olivia Smith', type: 'Follow-up', doctor: 'Dr. Chen' },
+  { id: 3, time: '11:00', patient: 'Noah Williams', type: 'Virtual Visit', doctor: 'Dr. Rodriguez' },
+  { id: 4, time: '13:30', patient: 'Emma Brown', type: 'Annual Physical', doctor: 'Dr. Chen' },
+  { id: 5, time: '14:15', patient: 'Ava Jones', type: 'Consultation', doctor: 'Dr. Rodriguez' },
 ];
 
+// Mock data that would typically come from your user database
+const availablePatients = ['Liam Johnson', 'Olivia Smith', 'Noah Williams', 'Emma Brown', 'Ava Jones', 'James Wilson'];
+const availableDoctors = ['Dr. Chen', 'Dr. Rodriguez'];
+const appointmentTypes = ['New Patient Visit', 'Follow-up', 'Virtual Visit', 'Annual Physical', 'Consultation'];
+
 export default function SchedulePage() {
+  const [appointments, setAppointments] = useState(initialAppointments);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const formatTime = (time: string) => {
+    const [hours, minutes] = time.split(':');
+    const hoursNum = parseInt(hours, 10);
+    const ampm = hoursNum >= 12 ? 'PM' : 'AM';
+    const formattedHours = hoursNum % 12 || 12;
+    return `${formattedHours}:${minutes} ${ampm}`;
+  }
+
+  const handleAddAppointment = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const newAppointment = {
+      id: Date.now(),
+      patient: formData.get('patient') as string,
+      time: formData.get('time') as string,
+      type: formData.get('type') as string,
+      doctor: formData.get('doctor') as string,
+    };
+    // Sort appointments by time
+    const updatedAppointments = [...appointments, newAppointment].sort((a, b) => a.time.localeCompare(b.time));
+    setAppointments(updatedAppointments);
+    setIsDialogOpen(false);
+  };
+  
+  const handleDeleteAppointment = (id: number) => {
+      setAppointments(appointments.filter(appt => appt.id !== id));
+  }
+
   return (
     <div className="grid md:grid-cols-3 gap-8">
       <div className="md:col-span-2">
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Today's Schedule - June 24, 2024</CardTitle>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button>
+                  <Plus className="mr-2 h-4 w-4" />
+                  Schedule Appointment
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>New Appointment</DialogTitle>
+                  <DialogDescription>Fill in the details to schedule a new appointment.</DialogDescription>
+                </DialogHeader>
+                <form onSubmit={handleAddAppointment}>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="patient" className="text-right">Patient</Label>
+                            <Select name="patient" required>
+                                <SelectTrigger className="col-span-3"><SelectValue placeholder="Select a patient" /></SelectTrigger>
+                                <SelectContent>
+                                    {availablePatients.map(p => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="time" className="text-right">Time</Label>
+                            <Input id="time" name="time" type="time" className="col-span-3" required />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="type" className="text-right">Type</Label>
+                            <Select name="type" required>
+                                <SelectTrigger className="col-span-3"><SelectValue placeholder="Select a type" /></SelectTrigger>
+                                <SelectContent>
+                                    {appointmentTypes.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="doctor" className="text-right">Doctor</Label>
+                            <Select name="doctor" required>
+                                <SelectTrigger className="col-span-3"><SelectValue placeholder="Select a doctor" /></SelectTrigger>
+                                <SelectContent>
+                                    {availableDoctors.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <Button type="submit">Add Appointment</Button>
+                    </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
-              {appointments.map((appt) => (
-                <div key={appt.time} className="flex items-start gap-4">
+              {appointments.length > 0 ? appointments.map((appt) => (
+                <div key={appt.id} className="flex items-start gap-4 group">
                   <div className="w-20 text-right">
-                    <p className="font-semibold">{appt.time}</p>
+                    <p className="font-semibold">{formatTime(appt.time)}</p>
                     <p className="text-sm text-muted-foreground">60 min</p>
                   </div>
                   <div className="relative w-full">
@@ -33,32 +128,40 @@ export default function SchedulePage() {
                     <div className="pl-4">
                       <p className="font-semibold">{appt.patient}</p>
                       <div className="flex items-center justify-between">
-                         <div>
-                            <p className="text-sm text-muted-foreground">{appt.type}</p>
-                            <p className="text-xs text-muted-foreground">{appt.doctor}</p>
-                         </div>
-                         <Avatar className="h-8 w-8">
-                             <AvatarImage data-ai-hint="person portrait" src={`https://picsum.photos/seed/${appt.patient}/32/32`} />
-                             <AvatarFallback>{appt.patient.charAt(0)}</AvatarFallback>
-                         </Avatar>
+                        <div>
+                          <p className="text-sm text-muted-foreground">{appt.type}</p>
+                          <p className="text-xs text-muted-foreground">{appt.doctor}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                           <Avatar className="h-8 w-8">
+                            <AvatarImage data-ai-hint="person portrait" src={`https://picsum.photos/seed/${appt.patient}/32/32`} />
+                            <AvatarFallback>{appt.patient.charAt(0)}</AvatarFallback>
+                           </Avatar>
+                           <Button 
+                             variant="ghost" 
+                             size="icon" 
+                             className="h-8 w-8 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+                             onClick={() => handleDeleteAppointment(appt.id)}
+                            >
+                                <Trash2 className="h-4 w-4" />
+                           </Button>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              ))}
+              )) : (
+                <p className="text-center text-muted-foreground py-8">No appointments scheduled for today.</p>
+              )}
             </div>
           </CardContent>
         </Card>
       </div>
       <div>
         <Card>
-           <CardContent className="p-0">
-            <Calendar
-              mode="single"
-              selected={new Date()}
-              className="rounded-md"
-            />
-           </CardContent>
+          <CardContent className="p-0">
+            <Calendar mode="single" selected={new Date()} className="rounded-md" />
+          </CardContent>
         </Card>
       </div>
     </div>
