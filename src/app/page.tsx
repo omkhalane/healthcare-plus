@@ -1,32 +1,73 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, HeartPulse, Stethoscope, Video } from 'lucide-react';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ShieldCheck, BotMessageSquare, Users, Hospital, Video } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import Image from 'next/image';
 
+const productHighlights = [
+  {
+    title: 'AI Clinical Decision Support',
+    description: 'Leverage AI to get real-time alerts on potential drug interactions and guideline discrepancies, enhancing patient safety.',
+    screenshotUrl: 'https://picsum.photos/seed/decision-support/600/400',
+    aiHint: 'medical dashboard chart',
+    align: 'left',
+  },
+  {
+    title: 'AI-Assisted Note Generation',
+    description: 'Automatically convert patient encounter transcripts into structured SOAP notes, suggesting relevant ICD and CPT codes to save time.',
+    screenshotUrl: 'https://picsum.photos/seed/ai-notes/600/400',
+    aiHint: 'medical notes interface',
+    align: 'right',
+  },
+  {
+    title: 'Seamless Virtual Visits',
+    description: 'Conduct secure, high-quality video consultations with integrated chat and file sharing, all within a unified platform.',
+    screenshotUrl: 'https://picsum.photos/seed/virtual-visit/600/400',
+    aiHint: 'video call interface',
+    align: 'left',
+  },
+   {
+    title: 'Unified Clinician Dashboard',
+    description: 'Get a comprehensive overview of daily appointments, pending tasks, patient alerts, and messages in one centralized dashboard.',
+    screenshotUrl: 'https://picsum.photos/seed/dashboard/600/400',
+    aiHint: 'dashboard analytics graphs',
+    align: 'right',
+  },
+];
+
 const features = [
   {
-    icon: <Stethoscope className="h-8 w-8 text-primary" />,
-    title: 'AI Symptom Checker',
-    description: 'Get instant guidance on your symptoms and understand the urgency with our intelligent triage tool.',
+    icon: <ShieldCheck className="h-8 w-8 text-primary" />,
+    title: 'Real-time clinical decision support',
+    description: 'Enhance patient safety with AI-driven alerts.',
+  },
+  {
+    icon: <BotMessageSquare className="h-8 w-8 text-primary" />,
+    title: 'AI-powered documentation',
+    description: 'Automate note-taking and coding to reduce administrative burden.',
+  },
+  {
+    icon: <Users className="h-8 w-8 text-primary" />,
+    title: 'Secure patient data management',
+    description: 'Ensure patient data is always safe and compliant.',
   },
   {
     icon: <Video className="h-8 w-8 text-primary" />,
-    title: 'Virtual Visits',
-    description: 'Connect with healthcare professionals from the comfort of your home through secure video consultations.',
+    title: 'Integrated virtual visits',
+    description: 'Connect with patients anywhere, anytime.',
   },
   {
-    icon: <HeartPulse className="h-8 w-8 text-primary" />,
-    title: 'Personalized Care',
-    description: 'Access your health records, manage medications, and follow personalized care plans effortlessly.',
+    icon: <Hospital className="h-8 w-8 text-primary" />,
+    title: 'Scalable for hospitals & clinics',
+    description: 'A flexible platform that grows with your organization.',
   },
 ];
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <div className="flex flex-col min-h-screen bg-background">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="flex items-center gap-2">
            <Icons.logo className="h-8 w-8 text-primary" />
           <h1 className="text-2xl font-bold text-primary">HealthCare+</h1>
@@ -37,23 +78,50 @@ export default function Home() {
       </header>
 
       <main className="flex-grow">
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
-          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground animate-fade-in">
-            Intelligent Healthcare,
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent animate-fade-in" style={{ animationDelay: '200ms' }}>Centered Around You</span>
-          </h2>
-          <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '400ms' }}>
-            HealthCare+ combines AI-powered assistance with comprehensive care tools to empower patients and support clinicians.
-          </p>
-          <div className="mt-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
-            <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
-              <Link href="/dashboard">Get Started</Link>
-            </Button>
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-100 via-purple-100 to-pink-200 animate-gradient-xy"></div>
+          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground animate-fade-in">
+              AI-Powered Healthcare Platform
+            </h2>
+            <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '200ms' }}>
+              Smart clinical decision support, virtual visits, and automated medical documentation in one place.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '400ms' }}>
+              <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
+                <Link href="/dashboard">Get Started</Link>
+              </Button>
+               <Button size="lg" variant="outline" asChild className="bg-white/50 backdrop-blur-sm">
+                <Link href="#">Book Demo</Link>
+              </Button>
+            </div>
           </div>
         </section>
+        
+        <section id="highlights" className="py-20 bg-background">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+                {productHighlights.map((highlight, index) => (
+                    <div key={index} className={`grid md:grid-cols-2 gap-12 items-center ${highlight.align === 'right' ? 'md:grid-flow-col-dense' : ''}`}>
+                        <div className={`animate-slide-in-up ${highlight.align === 'right' ? 'md:col-start-2' : ''}`}>
+                            <h3 className="text-3xl font-bold">{highlight.title}</h3>
+                            <p className="text-muted-foreground mt-4 mb-6">{highlight.description}</p>
+                        </div>
+                        <div className={`animate-slide-in-up ${highlight.align === 'right' ? 'md:col-start-1' : ''}`}>
+                            <Image 
+                                src={highlight.screenshotUrl} 
+                                alt={`${highlight.title} Screenshot`} 
+                                data-ai-hint={highlight.aiHint}
+                                className="rounded-lg shadow-2xl" 
+                                width={600} 
+                                height={400} 
+                            />
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
 
-        <section id="features" className="bg-transparent py-20">
+        <section id="features" className="bg-muted py-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h3 className="text-3xl font-bold">A New Standard of Care</h3>
@@ -61,11 +129,11 @@ export default function Home() {
                 Discover the features that make HealthCare+ a trusted healthcare partner.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {features.map((feature, index) => (
                 <Card 
                   key={feature.title} 
-                  className="text-center bg-white/60 backdrop-blur-sm border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl animate-slide-in-up"
+                  className="text-center bg-background border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl animate-slide-in-up"
                   style={{ animationDelay: `${index * 150}ms` }}
                 >
                   <CardHeader>
@@ -82,48 +150,56 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <Image src="https://picsum.photos/600/400" alt="Doctor consulting patient online" data-ai-hint="telehealth online" className="rounded-lg shadow-2xl" width={600} height={400} />
+        
+        <section id="testimonials" className="py-20 bg-background">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                 <div className="text-center mb-12">
+                    <h3 className="text-3xl font-bold">Trusted by Healthcare Professionals</h3>
+                </div>
+                <div className="grid lg:grid-cols-2 gap-8">
+                    <Card className="bg-muted/50">
+                        <CardContent className="p-8">
+                            <p className="italic">"HealthCare+ has transformed our workflow. The AI-assisted notes save us hours every day, allowing us to focus more on patient care."</p>
+                            <p className="font-semibold mt-4">— Dr. Emily Carter, Cardiologist</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-muted/50">
+                         <CardContent className="p-8">
+                            <p className="italic">"As a patient, having access to the virtual visit feature has been a game-changer for managing my chronic condition. It's so convenient and easy to use."</p>
+                             <p className="font-semibold mt-4">— Alexandra M., Patient</p>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
-            <div>
-              <h3 className="text-3xl font-bold">For Patients and Providers</h3>
-              <p className="text-muted-foreground mt-4 mb-6">
-                Our platform is designed to streamline workflows and improve health outcomes for everyone involved.
-              </p>
-              <ul className="space-y-4">
-                <li className="flex items-start">
-                  <CheckCircle className="h-6 w-6 text-accent mr-3 mt-1 flex-shrink-0" />
-                  <div>
-                    <h4 className="font-semibold">Empower Patients</h4>
-                    <p className="text-muted-foreground">Manage your health journey with easy access to records, appointments, and AI-driven insights.</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle className="h-6 w-6 text-accent mr-3 mt-1 flex-shrink-0" />
-                  <div>
-                    <h4 className="font-semibold">Assist Clinicians</h4>
-                    <p className="text-muted-foreground">Reduce administrative burden with AI-assisted notes, decision support, and automated workflows.</p>
-                  </div>
-                </li>
-                 <li className="flex items-start">
-                  <CheckCircle className="h-6 w-6 text-accent mr-3 mt-1 flex-shrink-0" />
-                  <div>
-                    <h4 className="font-semibold">Coordinate Care Teams</h4>
-                    <p className="text-muted-foreground">Enable seamless collaboration between PCPs, specialists, and nurses with shared care plans.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
         </section>
+
+        <section id="cta" className="py-20">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h3 className="text-3xl font-bold">Transform the way you deliver healthcare</h3>
+                <div className="mt-8">
+                    <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
+                        <Link href="/login">Start Free Trial</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
+
       </main>
 
-      <footer className="bg-transparent py-6">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} HealthCare+. All rights reserved.</p>
+      <footer className="bg-muted">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center">
+          <div className="flex items-center gap-2">
+            <Icons.logo className="h-6 w-6 text-primary" />
+            <span className="font-semibold">HealthCare+</span>
+          </div>
+          <div className="flex gap-4 mt-4 sm:mt-0">
+            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">About</Link>
+            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">Contact</Link>
+            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">Privacy Policy</Link>
+          </div>
+        </div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 border-t border-border">
+          <p className="text-center text-sm text-muted-foreground">&copy; {new Date().getFullYear()} HealthCare+. All rights reserved.</p>
         </div>
       </footer>
     </div>
