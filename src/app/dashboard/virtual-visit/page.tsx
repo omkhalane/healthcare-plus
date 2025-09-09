@@ -1,10 +1,91 @@
+
+'use client';
+
+import { useState, useEffect, useRef, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Mic, MicOff, Video, VideoOff, PhoneOff, Send, Paperclip } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+interface ChatMessage {
+    sender: 'doctor' | 'patient';
+    text: string;
+}
 
 export default function VirtualVisitPage() {
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const [isMicOn, setIsMicOn] = useState(true);
+  const [isCameraOn, setIsCameraOn] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const { toast } = useToast();
+
+  const [messages, setMessages] = useState<ChatMessage[]>([
+      { sender: 'doctor', text: "Hello Alexandra, thanks for joining. How can I help you today?" },
+      { sender: 'patient', text: "Hi Dr. Rodriguez. I've been feeling some chest discomfort recently." },
+  ]);
+  const [newMessage, setNewMessage] = useState('');
+
+  useEffect(() => {
+    const getCameraPermission = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        streamRef.current = stream;
+        setHasCameraPermission(true);
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Camera Access Denied',
+          description: 'Please enable camera permissions in your browser settings to use this feature.',
+        });
+      }
+    };
+
+    getCameraPermission();
+
+    return () => {
+        // Cleanup: stop all tracks when component unmounts
+        if (streamRef.current) {
+            streamRef.current.getTracks().forEach(track => track.stop());
+        }
+    }
+  }, [toast]);
+
+  const toggleMic = () => {
+      if (streamRef.current) {
+          streamRef.current.getAudioTracks().forEach(track => {
+              track.enabled = !isMicOn;
+          });
+          setIsMicOn(!isMicOn);
+      }
+  }
+
+  const toggleCamera = () => {
+      if (streamRef.current) {
+          streamRef.current.getVideoTracks().forEach(track => {
+              track.enabled = !isCameraOn;
+          });
+          setIsCameraOn(!isCameraOn);
+      }
+  }
+  
+  const handleSendMessage = (e: FormEvent) => {
+    e.preventDefault();
+    if (newMessage.trim()) {
+        setMessages([...messages, { sender: 'patient', text: newMessage.trim() }]);
+        setNewMessage('');
+    }
+  }
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-10rem)]">
       <div className="lg:col-span-2 flex flex-col">
@@ -16,18 +97,25 @@ export default function VirtualVisitPage() {
                 <p className="text-sm text-muted-foreground">Cardiologist</p>
             </div>
           </div>
-          <div className="absolute bottom-4 right-4 h-32 w-48 bg-background rounded-lg shadow-lg border">
-             <img src="https://picsum.photos/seed/patient-telehealth/200/150" data-ai-hint="person portrait" alt="Patient on video call" className="object-cover w-full h-full rounded-lg" />
+          <div className="absolute bottom-4 right-4 h-32 w-48 bg-background rounded-lg shadow-lg border flex items-center justify-center">
+             <video ref={videoRef} className="object-cover w-full h-full rounded-lg" autoPlay muted playsInline />
+             { !isCameraOn && <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-lg"><VideoOff className="text-white"/></div> }
+             { hasCameraPermission === false && (
+                <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center rounded-lg p-2 text-center">
+                    <VideoOff className="text-destructive h-8 w-8 mb-2"/>
+                    <p className="text-xs text-white">Camera access denied</p>
+                </div>
+             )}
              <p className="absolute bottom-1 left-2 text-sm text-white drop-shadow-md">You</p>
           </div>
         </Card>
         <Card className="mt-4">
             <CardContent className="p-4 flex justify-center items-center gap-4">
-                <Button variant="outline" size="icon" className="h-12 w-12 rounded-full">
-                    <Mic className="h-6 w-6" />
+                <Button variant="outline" size="icon" className="h-12 w-12 rounded-full" onClick={toggleMic} disabled={!hasCameraPermission}>
+                    {isMicOn ? <Mic className="h-6 w-6" /> : <MicOff className="h-6 w-6" />}
                 </Button>
-                <Button variant="outline" size="icon" className="h-12 w-12 rounded-full">
-                    <Video className="h-6 w-6" />
+                <Button variant="outline" size="icon" className="h-12 w-12 rounded-full" onClick={toggleCamera} disabled={!hasCameraPermission}>
+                    {isCameraOn ? <Video className="h-6 w-6" /> : <VideoOff className="h-6 w-6" />}
                 </Button>
                  <Button variant="destructive" size="icon" className="h-16 w-16 rounded-full">
                     <PhoneOff className="h-8 w-8" />
@@ -42,37 +130,43 @@ export default function VirtualVisitPage() {
             <CardTitle>Chat</CardTitle>
           </CardHeader>
           <CardContent className="flex-grow space-y-4 overflow-y-auto">
-            <div className="flex items-end gap-2">
-                <Avatar className="h-8 w-8">
-                    <AvatarImage data-ai-hint="doctor portrait" src="https://picsum.photos/seed/doctor-telehealth/40/40" />
-                    <AvatarFallback>DR</AvatarFallback>
-                </Avatar>
-                <div className="p-3 rounded-lg bg-muted max-w-xs">
-                    <p className="text-sm">Hello Alexandra, thanks for joining. How can I help you today?</p>
+            {messages.map((msg, index) => (
+              <div key={index} className={`flex items-end gap-2 ${msg.sender === 'patient' ? 'justify-end' : ''}`}>
+                {msg.sender === 'doctor' && (
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage data-ai-hint="doctor portrait" src="https://picsum.photos/seed/doctor-telehealth/40/40" />
+                        <AvatarFallback>DR</AvatarFallback>
+                    </Avatar>
+                )}
+                <div className={`p-3 rounded-lg max-w-xs ${msg.sender === 'doctor' ? 'bg-muted' : 'bg-primary text-primary-foreground'}`}>
+                    <p className="text-sm">{msg.text}</p>
                 </div>
-            </div>
-             <div className="flex items-end gap-2 justify-end">
-                <div className="p-3 rounded-lg bg-primary text-primary-foreground max-w-xs">
-                    <p className="text-sm">Hi Dr. Rodriguez. I've been feeling some chest discomfort recently.</p>
-                </div>
-                <Avatar className="h-8 w-8">
-                    <AvatarImage data-ai-hint="person portrait" src="https://picsum.photos/seed/patient-telehealth/40/40" />
-                    <AvatarFallback>A</AvatarFallback>
-                </Avatar>
-            </div>
+                {msg.sender === 'patient' && (
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage data-ai-hint="person portrait" src="https://picsum.photos/seed/patient-telehealth/40/40" />
+                        <AvatarFallback>A</AvatarFallback>
+                    </Avatar>
+                )}
+              </div>  
+            ))}
           </CardContent>
           <CardFooter className="p-4 border-t">
-              <div className="relative w-full">
-                  <Input placeholder="Type a message..." className="pr-20" />
+              <form onSubmit={handleSendMessage} className="relative w-full">
+                  <Input 
+                    placeholder="Type a message..." 
+                    className="pr-20" 
+                    value={newMessage}
+                    onChange={(e) => setNewMessage(e.target.value)}
+                  />
                   <div className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
-                    <Button variant="ghost" size="icon">
+                    <Button variant="ghost" size="icon" type="button">
                         <Paperclip className="h-5 w-5" />
                     </Button>
-                    <Button variant="ghost" size="icon">
+                    <Button variant="ghost" size="icon" type="submit">
                         <Send className="h-5 w-5" />
                     </Button>
                   </div>
-              </div>
+              </form>
           </CardFooter>
         </Card>
       </div>
