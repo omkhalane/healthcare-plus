@@ -12,7 +12,8 @@ import { Badge } from "@/components/ui/badge";
 
 interface ChatMessage {
     sender: 'doctor' | 'patient';
-    text: string;
+    text?: string;
+    imageUrl?: string;
 }
 
 interface Doctor {
@@ -47,6 +48,7 @@ export default function VirtualVisitPage() {
   // Chat State
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Effect for camera permissions
   useEffect(() => {
@@ -133,6 +135,25 @@ export default function VirtualVisitPage() {
     }
   }
 
+  const handleAttachmentClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const imageUrl = reader.result as string;
+        setMessages(prev => [...prev, { sender: 'patient', imageUrl }]);
+      };
+      reader.readAsDataURL(file);
+    }
+    // Reset file input value to allow selecting the same file again
+    if(e.target) e.target.value = '';
+  };
+
+
   const goBackToSelection = () => {
       setVisitState('selecting_doctor');
       setSelectedDoctor(null);
@@ -198,7 +219,8 @@ export default function VirtualVisitPage() {
                 </Avatar>
             )}
             <div className={`p-3 rounded-lg max-w-xs ${msg.sender === 'doctor' ? 'bg-muted' : 'bg-primary text-primary-foreground'}`}>
-                <p className="text-sm">{msg.text}</p>
+                {msg.text && <p className="text-sm">{msg.text}</p>}
+                {msg.imageUrl && <Image src={msg.imageUrl} alt="attached media" width={200} height={200} className="rounded-md" />}
             </div>
             </div>  
         ))}
@@ -209,6 +231,7 @@ export default function VirtualVisitPage() {
             </Button>
             {selectedDoctor?.status === 'offline' && <p className="text-xs text-muted-foreground">Video call is unavailable when the doctor is offline.</p>}
             <form onSubmit={handleSendMessage} className="relative w-full">
+                <input type="file" ref={fileInputRef} hidden onChange={handleFileSelect} accept="image/*" />
                 <Input 
                     placeholder="Type a message..." 
                     className="pr-20" 
@@ -216,7 +239,7 @@ export default function VirtualVisitPage() {
                     onChange={(e) => setNewMessage(e.target.value)}
                 />
                 <div className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
-                    <Button variant="ghost" size="icon" type="button"><Paperclip className="h-5 w-5" /></Button>
+                    <Button variant="ghost" size="icon" type="button" onClick={handleAttachmentClick}><Paperclip className="h-5 w-5" /></Button>
                     <Button variant="ghost" size="icon" type="submit"><Send className="h-5 w-5" /></Button>
                 </div>
             </form>
