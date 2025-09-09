@@ -11,7 +11,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader2, Stethoscope, AlertTriangle, ListChecks, HeartPulse, ShieldAlert, Upload } from 'lucide-react';
+import { Loader2, Stethoscope, AlertTriangle, ListChecks, HeartPulse, ShieldAlert, Upload, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
@@ -180,6 +180,13 @@ export default function SymptomCheckerPage() {
         )}
         {result && (
             <div className="space-y-4">
+                 <Alert>
+                  <Info className="h-4 w-4" />
+                  <AlertTitle>Disclaimer</AlertTitle>
+                  <AlertDescription>
+                    This is an AI-generated assessment and not a medical diagnosis. Please consult with a qualified healthcare professional for any health concerns.
+                  </AlertDescription>
+                </Alert>
                 <Card>
                     <CardHeader className="flex flex-row items-center gap-4 space-y-0">
                         {UrgencyInfo[result.urgencyScore].icon}
@@ -208,7 +215,7 @@ export default function SymptomCheckerPage() {
                         <p>{result.suggestedNextSteps}</p>
                     </CardContent>
                     <CardFooter>
-                        <p className="text-xs text-muted-foreground">Confidence: {Math.round(result.confidence * 100)}%</p>
+                        <p className="text-xs text-muted-foreground">AI Confidence: {Math.round(result.confidence * 100)}%</p>
                     </CardFooter>
                 </Card>
             </div>
