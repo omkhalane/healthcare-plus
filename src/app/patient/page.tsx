@@ -30,14 +30,14 @@ const medications = [
 
 export default function PatientPortalPage() {
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-8 animate-fade-in">
       <div>
         <h1 className="text-3xl font-bold">Welcome back, Alexandra!</h1>
         <p className="text-muted-foreground">Here's a summary of your health dashboard.</p>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <Card className="bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg">
+        <Card className="bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg animate-slide-in-up" style={{ animationDelay: '100ms' }}>
           <CardHeader>
             <CardTitle>Next Appointment</CardTitle>
             <CardDescription className="text-primary-foreground/80">with Dr. Isabella Rodriguez</CardDescription>
@@ -47,7 +47,7 @@ export default function PatientPortalPage() {
             <p className="text-sm">Virtual Consultation</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '200ms' }}>
           <CardHeader>
             <CardTitle>Quick Actions</CardTitle>
           </CardHeader>
@@ -66,7 +66,7 @@ export default function PatientPortalPage() {
             </Button>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '300ms' }}>
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <span>Notifications</span>
@@ -88,7 +88,7 @@ export default function PatientPortalPage() {
 
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <Card>
+          <Card className="animate-slide-in-up" style={{ animationDelay: '400ms' }}>
             <CardHeader>
               <CardTitle>Upcoming Appointments</CardTitle>
             </CardHeader>
@@ -115,7 +115,7 @@ export default function PatientPortalPage() {
               </div>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="animate-slide-in-up" style={{ animationDelay: '500ms' }}>
             <CardHeader>
               <CardTitle>My Medications</CardTitle>
             </CardHeader>
@@ -138,7 +138,7 @@ export default function PatientPortalPage() {
           </Card>
         </div>
         <div className="space-y-6">
-            <Card>
+            <Card className="animate-slide-in-up" style={{ animationDelay: '600ms' }}>
                 <CardHeader>
                     <CardTitle>My Care Team</CardTitle>
                 </CardHeader>

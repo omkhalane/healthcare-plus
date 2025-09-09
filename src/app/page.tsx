@@ -38,15 +38,15 @@ export default function Home() {
 
       <main className="flex-grow">
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
-          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
+          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground animate-fade-in">
             Intelligent Healthcare,
             <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Centered Around You</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent animate-fade-in" style={{ animationDelay: '200ms' }}>Centered Around You</span>
           </h2>
-          <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground">
+          <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '400ms' }}>
             CareNexus combines AI-powered assistance with comprehensive care tools to empower patients and support clinicians.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
             <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
               <Link href="/dashboard">Get Started</Link>
             </Button>
@@ -62,8 +62,12 @@ export default function Home() {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {features.map((feature) => (
-                <Card key={feature.title} className="text-center bg-white/60 backdrop-blur-sm border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl">
+              {features.map((feature, index) => (
+                <Card 
+                  key={feature.title} 
+                  className="text-center bg-white/60 backdrop-blur-sm border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl animate-slide-in-up"
+                  style={{ animationDelay: `${index * 150}ms` }}
+                >
                   <CardHeader>
                     <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center">
                       {feature.icon}

@@ -50,9 +50,9 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 animate-fade-in">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '100ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Appointments Today</CardTitle>
             <Calendar className="h-4 w-4 text-muted-foreground" />
@@ -62,7 +62,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">+5 from yesterday</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '200ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">New Patients</CardTitle>
             <UserPlus className="h-4 w-4 text-muted-foreground" />
@@ -72,7 +72,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">+1 since last week</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '300ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pending Notes</CardTitle>
             <AlertCircle className="h-4 w-4 text-muted-foreground" />
@@ -82,7 +82,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">2 are overdue</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '400ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Messages</CardTitle>
             <AlertCircle className="h-4 w-4 text-muted-foreground" />
@@ -94,7 +94,7 @@ export default function DashboardPage() {
         </Card>
       </div>
       <div className="grid lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-2 animate-slide-in-up" style={{ animationDelay: '500ms' }}>
           <CardHeader className="flex flex-row items-center">
             <div className="grid gap-2">
               <CardTitle>Recent Patients</CardTitle>
@@ -132,7 +132,7 @@ export default function DashboardPage() {
             </Table>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '600ms' }}>
           <CardHeader>
             <CardTitle>My Tasks</CardTitle>
           </CardHeader>

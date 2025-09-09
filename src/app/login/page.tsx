@@ -42,7 +42,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <Tabs defaultValue="patient" className="w-[400px]" onValueChange={handleRoleChange}>
+      <Tabs defaultValue="patient" className="w-[400px] animate-fade-in" onValueChange={handleRoleChange}>
         <div className="flex justify-center mb-4">
             <div className="flex items-center gap-2">
                 <Icons.logo className="h-8 w-8 text-primary" />
