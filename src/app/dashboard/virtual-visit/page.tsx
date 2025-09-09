@@ -248,7 +248,9 @@ export default function AdminVirtualVisitPage() {
       content = (
         <div className="flex-grow relative">
             <div className="bg-muted w-full h-full rounded-lg flex items-center justify-center">
-                <Image src={selectedPatient?.avatar.replace('40/40', '800/600') || ''} data-ai-hint="person portrait" alt="Patient on video call" className="object-cover w-full h-full rounded-lg" width={800} height={600} />
+                {selectedPatient?.avatar && (
+                  <Image src={selectedPatient.avatar.replace('40/40', '800/600')} data-ai-hint="person portrait" alt="Patient on video call" className="object-cover w-full h-full rounded-lg" width={800} height={600} />
+                )}
                 <div className="absolute top-4 left-4 p-2 bg-background/50 backdrop-blur-sm rounded-lg">
                     <p className="font-semibold">{selectedPatient?.name}</p>
                     <Badge variant={selectedPatient?.status === 'online' ? 'default' : 'outline'} className={selectedPatient?.status === 'online' ? 'bg-green-500 text-white' : ''}>
