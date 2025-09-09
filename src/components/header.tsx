@@ -34,7 +34,7 @@ export function Header() {
   const router = useRouter();
   const { userRole, setUserRole } = useUserRole();
 
-  const title = pathToTitle[pathname] || 'CareNexus';
+  const title = pathToTitle[pathname] || 'HealthCare+';
 
   const handleLogout = () => {
     setUserRole(null);

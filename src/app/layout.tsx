@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { UserRoleProvider } from '@/context/UserRoleContext';
 
 export const metadata: Metadata = {
-  title: 'CareNexus - Your AI-Powered Healthcare Partner',
+  title: 'HealthCare+ - Your AI-Powered Healthcare Partner',
   description: 'An intelligent healthcare platform for patients, clinicians, and care teams.',
 };
 

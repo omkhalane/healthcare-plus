@@ -83,7 +83,7 @@ export function SidebarNav() {
               <SidebarHeader>
                 <div className="flex items-center gap-2">
                   <Icons.logo className="h-8 w-8 text-primary" />
-                  <span className="text-xl font-semibold text-primary">CareNexus</span>
+                  <span className="text-xl font-semibold text-primary">HealthCare+</span>
                 </div>
               </SidebarHeader>
               <SidebarContent />
@@ -105,7 +105,7 @@ export function SidebarNav() {
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Icons.logo className="h-8 w-8 text-primary" />
-          <span className="text-xl font-semibold text-primary">CareNexus</span>
+          <span className="text-xl font-semibold text-primary">HealthCare+</span>
         </div>
       </SidebarHeader>
       <SidebarContent>

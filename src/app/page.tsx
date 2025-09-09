@@ -29,7 +29,7 @@ export default function Home() {
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
            <Icons.logo className="h-8 w-8 text-primary" />
-          <h1 className="text-2xl font-bold text-primary">CareNexus</h1>
+          <h1 className="text-2xl font-bold text-primary">HealthCare+</h1>
         </div>
         <Button asChild>
           <Link href="/login">Login</Link>
@@ -44,7 +44,7 @@ export default function Home() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent animate-fade-in" style={{ animationDelay: '200ms' }}>Centered Around You</span>
           </h2>
           <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '400ms' }}>
-            CareNexus combines AI-powered assistance with comprehensive care tools to empower patients and support clinicians.
+            HealthCare+ combines AI-powered assistance with comprehensive care tools to empower patients and support clinicians.
           </p>
           <div className="mt-8 animate-fade-in" style={{ animationDelay: '600ms' }}>
             <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
@@ -58,7 +58,7 @@ export default function Home() {
             <div className="text-center mb-12">
               <h3 className="text-3xl font-bold">A New Standard of Care</h3>
               <p className="text-muted-foreground mt-2">
-                Discover the features that make CareNexus a trusted healthcare partner.
+                Discover the features that make HealthCare+ a trusted healthcare partner.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -123,7 +123,7 @@ export default function Home() {
 
       <footer className="bg-transparent py-6">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} CareNexus. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} HealthCare+. All rights reserved.</p>
         </div>
       </footer>
     </div>

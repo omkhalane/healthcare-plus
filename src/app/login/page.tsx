@@ -52,7 +52,7 @@ export default function LoginPage() {
                 <div className="flex justify-center mb-6">
                     <div className="flex items-center gap-3">
                         <Icons.logo className="h-10 w-10 text-primary" />
-                        <h1 className="text-3xl font-bold text-primary tracking-tight">CareNexus</h1>
+                        <h1 className="text-3xl font-bold text-primary tracking-tight">HealthCare+</h1>
                     </div>
                 </div>
                 <TabsList className="grid w-full grid-cols-2 bg-white/50 backdrop-blur-sm">
