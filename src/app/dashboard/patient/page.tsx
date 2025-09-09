@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { AlertCircle, ArrowRight, Bell, Calendar, Pill, Stethoscope } from "lucide-react";
+import Link from "next/link";
 
 const upcomingAppointments = [
   {
@@ -50,9 +51,11 @@ export default function PatientPortalPage() {
             <CardTitle>Quick Actions</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4">
-            <Button variant="outline" className="h-20 flex-col gap-1">
-              <Stethoscope className="h-6 w-6" />
-              <span>Symptom Check</span>
+            <Button variant="outline" className="h-20 flex-col gap-1" asChild>
+              <Link href="/dashboard/symptom-checker">
+                <Stethoscope className="h-6 w-6" />
+                <span>Symptom Check</span>
+              </Link>
             </Button>
             <Button variant="outline" className="h-20 flex-col gap-1">
               <Calendar className="h-6 w-6" />
