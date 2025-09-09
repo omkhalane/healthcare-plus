@@ -70,10 +70,10 @@ export function SidebarNav() {
               <SidebarMenuItem key={link.href}>
                 <Link href={link.href} passHref>
                   <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <>
+                    <span>
                       <link.icon/>
                       <span>{link.label}</span>
-                    </>
+                    </span>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
@@ -88,10 +88,10 @@ export function SidebarNav() {
               <SidebarMenuItem key={link.href}>
                 <Link href={link.href} passHref>
                   <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <>
+                    <span>
                       <link.icon/>
                       <span>{link.label}</span>
-                    </>
+                    </span>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
@@ -106,10 +106,10 @@ export function SidebarNav() {
                <SidebarMenuItem key={link.href}>
                 <Link href={link.href} passHref>
                   <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <>
+                    <span>
                       <link.icon/>
                       <span>{link.label}</span>
-                    </>
+                    </span>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
