@@ -1,5 +1,5 @@
+
 'use client';
-import type { User } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { usePathname, useRouter } from 'next/navigation';
 import { Home, LogOut, Settings } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useUserRole } from '@/context/UserRoleContext';
 
 const pathToTitle: { [key: string]: string } = {
   '/dashboard': 'Dashboard',
@@ -32,17 +32,12 @@ const pathToTitle: { [key: string]: string } = {
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const [userRole, setUserRole] = useState<string | null>(null);
-
-  useEffect(() => {
-    const role = localStorage.getItem('userRole');
-    setUserRole(role);
-  }, [pathname]);
+  const { userRole, setUserRole } = useUserRole();
 
   const title = pathToTitle[pathname] || 'CareNexus';
 
   const handleLogout = () => {
-    localStorage.removeItem('userRole');
+    setUserRole(null);
     router.push('/login');
   };
 

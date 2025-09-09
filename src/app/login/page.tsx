@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -16,33 +17,35 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Icons } from '@/components/icons';
+import { useUserRole } from '@/context/UserRoleContext';
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const [role, setRole] = useState('patient');
+  const { setUserRole } = useUserRole();
+  const [currentTab, setCurrentTab] = useState('patient');
 
   const handleLogin = () => {
-    localStorage.setItem('userRole', role);
+    setUserRole(currentTab);
     toast({
       title: 'Login Successful',
-      description: `You are now logged in as a ${role}.`,
+      description: `You are now logged in as a ${currentTab}.`,
     });
     
-    if (role === 'patient') {
+    if (currentTab === 'patient') {
       router.push('/patient');
     } else {
       router.push('/dashboard');
     }
   };
   
-  const handleRoleChange = (value: string) => {
-    setRole(value);
+  const handleTabChange = (value: string) => {
+    setCurrentTab(value);
   }
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <Tabs defaultValue="patient" className="w-[400px] animate-fade-in" onValueChange={handleRoleChange}>
+      <Tabs defaultValue="patient" className="w-[400px] animate-fade-in" onValueChange={handleTabChange}>
         <div className="flex justify-center mb-4">
             <div className="flex items-center gap-2">
                 <Icons.logo className="h-8 w-8 text-primary" />
