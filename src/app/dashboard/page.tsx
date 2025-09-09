@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { AlertCircle, ArrowUpRight, Calendar, Check, Plus, Trash2, UserPlus } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, Calendar, Check, MessageSquare, Plus, Trash2, UserPlus } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
@@ -52,49 +52,49 @@ export default function DashboardPage() {
   return (
     <div className="grid gap-6 animate-fade-in">
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="animate-slide-in-up" style={{ animationDelay: '100ms' }}>
+        <Card className="animate-slide-in-up bg-gradient-to-br from-blue-100 to-purple-100 hover:shadow-2xl transition-shadow duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Appointments Today</CardTitle>
-            <Calendar className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-foreground/80">Appointments Today</CardTitle>
+            <Calendar className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">12</div>
+            <div className="text-3xl font-bold">12</div>
             <p className="text-xs text-muted-foreground">+5 from yesterday</p>
           </CardContent>
         </Card>
-        <Card className="animate-slide-in-up" style={{ animationDelay: '200ms' }}>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '100ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">New Patients</CardTitle>
             <UserPlus className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+3</div>
+            <div className="text-3xl font-bold">+3</div>
             <p className="text-xs text-muted-foreground">+1 since last week</p>
           </CardContent>
         </Card>
-        <Card className="animate-slide-in-up" style={{ animationDelay: '300ms' }}>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '200ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pending Notes</CardTitle>
             <AlertCircle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">5</div>
+            <div className="text-3xl font-bold">5</div>
             <p className="text-xs text-muted-foreground">2 are overdue</p>
           </CardContent>
         </Card>
-        <Card className="animate-slide-in-up" style={{ animationDelay: '400ms' }}>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '300ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Messages</CardTitle>
-            <AlertCircle className="h-4 w-4 text-muted-foreground" />
+            <MessageSquare className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">8</div>
+            <div className="text-3xl font-bold">8</div>
             <p className="text-xs text-muted-foreground">3 unread</p>
           </CardContent>
         </Card>
       </div>
       <div className="grid lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2 animate-slide-in-up" style={{ animationDelay: '500ms' }}>
+        <Card className="lg:col-span-2 animate-slide-in-up bg-white/60 backdrop-blur-sm" style={{ animationDelay: '400ms' }}>
           <CardHeader className="flex flex-row items-center">
             <div className="grid gap-2">
               <CardTitle>Recent Patients</CardTitle>
@@ -117,14 +117,24 @@ export default function DashboardPage() {
               </TableHeader>
               <TableBody>
                 {patients.map(patient => (
-                  <TableRow key={patient.name}>
+                  <TableRow key={patient.name} className="hover:bg-primary/5">
                     <TableCell>
-                      <div className="font-medium">{patient.name}</div>
-                      <div className="hidden text-sm text-muted-foreground md:inline">{patient.email}</div>
+                      <div className="flex items-center gap-3">
+                        <Avatar>
+                           <AvatarImage data-ai-hint="person portrait" src={`https://picsum.photos/seed/${patient.name}/40/40`} />
+                           <AvatarFallback>{patient.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <div className="font-medium">{patient.name}</div>
+                          <div className="hidden text-sm text-muted-foreground md:inline">{patient.email}</div>
+                        </div>
+                      </div>
                     </TableCell>
                     <TableCell className="hidden md:table-cell">{patient.lastVisit}</TableCell>
                     <TableCell>
-                      <Badge variant={patient.status === 'At Risk' ? 'destructive' : 'outline'}>{patient.status}</Badge>
+                       <Badge variant={patient.status === 'At Risk' ? 'destructive' : patient.status === 'New' ? 'default' : 'secondary'} className={cn(patient.status === 'At Risk' && 'bg-gradient-to-r from-red-500 to-orange-500 text-white')}>
+                        {patient.status}
+                      </Badge>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -132,7 +142,7 @@ export default function DashboardPage() {
             </Table>
           </CardContent>
         </Card>
-        <Card className="animate-slide-in-up" style={{ animationDelay: '600ms' }}>
+        <Card className="animate-slide-in-up" style={{ animationDelay: '500ms' }}>
           <CardHeader>
             <CardTitle>My Tasks</CardTitle>
           </CardHeader>
@@ -142,8 +152,9 @@ export default function DashboardPage() {
                 placeholder="Add a new task..."
                 value={newTask}
                 onChange={e => setNewTask(e.target.value)}
+                className="focus-visible:ring-primary focus-visible:animate-glow"
               />
-              <Button type="submit" size="icon">
+              <Button type="submit" size="icon" className="bg-gradient-to-r from-primary to-accent text-white transform hover:scale-105 transition-transform">
                 <Plus className="h-4 w-4" />
               </Button>
             </form>
@@ -153,19 +164,19 @@ export default function DashboardPage() {
                 tasks.map(task => (
                   <div
                     key={task.id}
-                    className="flex items-center gap-3 p-2 rounded-md hover:bg-muted/50 cursor-pointer"
+                    className="flex items-center gap-3 p-2 rounded-md hover:bg-muted/50 cursor-pointer transition-colors"
                     onClick={() => toggleTask(task.id)}
                   >
                     <div
                       className={cn(
-                        'h-5 w-5 rounded-sm border-2 flex items-center justify-center shrink-0',
-                        task.completed ? 'bg-primary border-primary text-primary-foreground' : 'border-muted-foreground'
+                        'h-5 w-5 rounded-sm border-2 flex items-center justify-center shrink-0 transition-all duration-300',
+                        task.completed ? 'bg-primary border-primary text-primary-foreground animate-in zoom-in-50' : 'border-muted-foreground'
                       )}
                     >
                       {task.completed && <Check className="h-4 w-4" />}
                     </div>
                     <div className="flex-1">
-                      <p className={cn('text-sm font-medium', task.completed && 'line-through text-muted-foreground')}>
+                      <p className={cn('text-sm font-medium transition-all', task.completed && 'line-through text-muted-foreground')}>
                         {task.description}
                       </p>
                       <p className="text-xs text-muted-foreground">Due: {task.due}</p>
