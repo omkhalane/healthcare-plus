@@ -10,13 +10,30 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Plus, Trash2 } from 'lucide-react';
+import { format, isSameDay } from 'date-fns';
 
-const initialAppointments = [
-  { id: 1, time: '09:00', patient: 'Liam Johnson', type: 'New Patient Visit', doctor: 'Dr. Chen' },
-  { id: 2, time: '10:30', patient: 'Olivia Smith', type: 'Follow-up', doctor: 'Dr. Chen' },
-  { id: 3, time: '11:00', patient: 'Noah Williams', type: 'Virtual Visit', doctor: 'Dr. Rodriguez' },
-  { id: 4, time: '13:30', patient: 'Emma Brown', type: 'Annual Physical', doctor: 'Dr. Chen' },
-  { id: 5, time: '14:15', patient: 'Ava Jones', type: 'Consultation', doctor: 'Dr. Rodriguez' },
+interface Appointment {
+  id: number;
+  time: string;
+  patient: string;
+  type: string;
+  doctor: string;
+  date: Date;
+}
+
+const today = new Date();
+const tomorrow = new Date();
+tomorrow.setDate(today.getDate() + 1);
+const dayAfter = new Date();
+dayAfter.setDate(today.getDate() + 2);
+
+const initialAppointments: Appointment[] = [
+  { id: 1, time: '09:00', patient: 'Liam Johnson', type: 'New Patient Visit', doctor: 'Dr. Chen', date: today },
+  { id: 2, time: '10:30', patient: 'Olivia Smith', type: 'Follow-up', doctor: 'Dr. Chen', date: today },
+  { id: 3, time: '11:00', patient: 'Noah Williams', type: 'Virtual Visit', doctor: 'Dr. Rodriguez', date: today },
+  { id: 4, time: '13:30', patient: 'Emma Brown', type: 'Annual Physical', doctor: 'Dr. Chen', date: tomorrow },
+  { id: 5, time: '14:15', patient: 'Ava Jones', type: 'Consultation', doctor: 'Dr. Rodriguez', date: tomorrow },
+  { id: 6, time: '09:30', patient: 'James Wilson', type: 'Follow-up', doctor: 'Dr. Chen', date: dayAfter },
 ];
 
 // Mock data that would typically come from your user database
@@ -25,7 +42,8 @@ const availableDoctors = ['Dr. Chen', 'Dr. Rodriguez'];
 const appointmentTypes = ['New Patient Visit', 'Follow-up', 'Virtual Visit', 'Annual Physical', 'Consultation'];
 
 export default function SchedulePage() {
-  const [appointments, setAppointments] = useState(initialAppointments);
+  const [appointments, setAppointments] = useState<Appointment[]>(initialAppointments);
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const formatTime = (time: string) => {
@@ -38,16 +56,24 @@ export default function SchedulePage() {
 
   const handleAddAppointment = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!selectedDate) return;
+
     const formData = new FormData(event.currentTarget);
-    const newAppointment = {
+    const newAppointment: Appointment = {
       id: Date.now(),
       patient: formData.get('patient') as string,
       time: formData.get('time') as string,
       type: formData.get('type') as string,
       doctor: formData.get('doctor') as string,
+      date: selectedDate,
     };
     // Sort appointments by time
-    const updatedAppointments = [...appointments, newAppointment].sort((a, b) => a.time.localeCompare(b.time));
+    const updatedAppointments = [...appointments, newAppointment].sort((a, b) => {
+        if (a.date.getTime() !== b.date.getTime()) {
+            return a.date.getTime() - b.date.getTime();
+        }
+        return a.time.localeCompare(b.time);
+    });
     setAppointments(updatedAppointments);
     setIsDialogOpen(false);
   };
@@ -55,16 +81,22 @@ export default function SchedulePage() {
   const handleDeleteAppointment = (id: number) => {
       setAppointments(appointments.filter(appt => appt.id !== id));
   }
+  
+  const appointmentsForSelectedDay = appointments
+    .filter(appt => selectedDate && isSameDay(appt.date, selectedDate))
+    .sort((a, b) => a.time.localeCompare(b.time));
 
   return (
     <div className="grid md:grid-cols-3 gap-8">
       <div className="md:col-span-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Today's Schedule - June 24, 2024</CardTitle>
+            <CardTitle>
+                Schedule for {selectedDate ? format(selectedDate, 'MMMM d, yyyy') : 'a selected date'}
+            </CardTitle>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button>
+                <Button disabled={!selectedDate}>
                   <Plus className="mr-2 h-4 w-4" />
                   Schedule Appointment
                 </Button>
@@ -72,7 +104,9 @@ export default function SchedulePage() {
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>New Appointment</DialogTitle>
-                  <DialogDescription>Fill in the details to schedule a new appointment.</DialogDescription>
+                  <DialogDescription>
+                    Scheduling for {selectedDate ? format(selectedDate, 'MMMM d, yyyy') : ''}. Fill in the details below.
+                  </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleAddAppointment}>
                     <div className="grid gap-4 py-4">
@@ -117,7 +151,7 @@ export default function SchedulePage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
-              {appointments.length > 0 ? appointments.map((appt) => (
+              {appointmentsForSelectedDay.length > 0 ? appointmentsForSelectedDay.map((appt) => (
                 <div key={appt.id} className="flex items-start gap-4 group">
                   <div className="w-20 text-right">
                     <p className="font-semibold">{formatTime(appt.time)}</p>
@@ -151,7 +185,7 @@ export default function SchedulePage() {
                   </div>
                 </div>
               )) : (
-                <p className="text-center text-muted-foreground py-8">No appointments scheduled for today.</p>
+                <p className="text-center text-muted-foreground py-8">No appointments scheduled for this day.</p>
               )}
             </div>
           </CardContent>
@@ -160,7 +194,12 @@ export default function SchedulePage() {
       <div>
         <Card>
           <CardContent className="p-0">
-            <Calendar mode="single" selected={new Date()} className="rounded-md" />
+            <Calendar 
+              mode="single" 
+              selected={selectedDate} 
+              onSelect={setSelectedDate} 
+              className="rounded-md" 
+            />
           </CardContent>
         </Card>
       </div>
