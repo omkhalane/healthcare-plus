@@ -1,9 +1,12 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ShieldCheck, BotMessageSquare, Users, Hospital, Video } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import Image from 'next/image';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const productHighlights = [
   {
@@ -63,6 +66,33 @@ const features = [
     description: 'A flexible platform that grows with your organization.',
   },
 ];
+
+const testimonials = [
+    {
+        quote: "HealthCare+ has transformed our workflow. The AI-assisted notes save us hours every day, allowing us to focus more on patient care.",
+        name: "Dr. Emily Carter",
+        role: "Cardiologist",
+        avatar: "https://picsum.photos/seed/carter/100/100"
+    },
+    {
+        quote: "As a patient, having access to the virtual visit feature has been a game-changer for managing my chronic condition. It's so convenient and easy to use.",
+        name: "Alexandra M.",
+        role: "Patient",
+        avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d"
+    },
+    {
+        quote: "The AI-driven decision support has caught several potential drug interactions that could have been serious. It's an invaluable safety net for our practice.",
+        name: "Dr. James Chen",
+        role: "Primary Care Physician",
+        avatar: "https://picsum.photos/seed/chen/100/100"
+    },
+     {
+        quote: "The user interface is incredibly intuitive, both for me and my elderly parents. Managing appointments and records has never been simpler.",
+        name: "David L.",
+        role: "Patient",
+        avatar: "https://picsum.photos/seed/david/100/100"
+    }
+]
 
 export default function Home() {
   return (
@@ -156,20 +186,39 @@ export default function Home() {
                  <div className="text-center mb-12">
                     <h3 className="text-3xl font-bold">Trusted by Healthcare Professionals</h3>
                 </div>
-                <div className="grid lg:grid-cols-2 gap-8">
-                    <Card className="bg-muted/50">
-                        <CardContent className="p-8">
-                            <p className="italic">"HealthCare+ has transformed our workflow. The AI-assisted notes save us hours every day, allowing us to focus more on patient care."</p>
-                            <p className="font-semibold mt-4">— Dr. Emily Carter, Cardiologist</p>
-                        </CardContent>
-                    </Card>
-                    <Card className="bg-muted/50">
-                         <CardContent className="p-8">
-                            <p className="italic">"As a patient, having access to the virtual visit feature has been a game-changer for managing my chronic condition. It's so convenient and easy to use."</p>
-                             <p className="font-semibold mt-4">— Alexandra M., Patient</p>
-                        </CardContent>
-                    </Card>
-                </div>
+                 <Carousel
+                    opts={{
+                        align: "start",
+                        loop: true,
+                    }}
+                    className="w-full"
+                    >
+                    <CarouselContent>
+                        {testimonials.map((testimonial, index) => (
+                        <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                            <div className="p-1 h-full">
+                            <Card className="bg-muted/50 flex flex-col justify-between h-full">
+                                <CardContent className="p-8 flex-grow">
+                                    <p className="italic">"{testimonial.quote}"</p>
+                                </CardContent>
+                                <CardHeader className="flex-row items-center gap-4">
+                                    <Avatar>
+                                        <AvatarImage src={testimonial.avatar} data-ai-hint="person portrait" />
+                                        <AvatarFallback>{testimonial.name.split(' ').map(n=>n[0]).join('')}</AvatarFallback>
+                                    </Avatar>
+                                    <div>
+                                        <p className="font-semibold">{testimonial.name}</p>
+                                        <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                                    </div>
+                                </CardHeader>
+                            </Card>
+                            </div>
+                        </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious />
+                    <CarouselNext />
+                </Carousel>
             </div>
         </section>
 
