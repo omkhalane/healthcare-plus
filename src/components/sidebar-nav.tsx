@@ -86,7 +86,7 @@ export function SidebarNav() {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        {(!userRole || userRole === 'patient') && (
+        {userRole === 'patient' && (
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center"><User className="mr-2"/>Patient</SidebarGroupLabel>
           <SidebarMenu>
@@ -95,7 +95,7 @@ export function SidebarNav() {
         </SidebarGroup>
         )}
         
-        {(!userRole || userRole === 'admin') && (
+        {userRole === 'admin' && (
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center"><Settings className="mr-2"/>Admin</SidebarGroupLabel>
           <SidebarMenu>
