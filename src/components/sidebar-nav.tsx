@@ -29,6 +29,7 @@ import {
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
+import React from 'react';
 
 export function SidebarNav() {
   const pathname = usePathname();
@@ -69,8 +70,10 @@ export function SidebarNav() {
               <SidebarMenuItem key={link.href}>
                 <Link href={link.href} passHref>
                   <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <link.icon/>
-                    <span>{link.label}</span>
+                    <>
+                      <link.icon/>
+                      <span>{link.label}</span>
+                    </>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
@@ -85,8 +88,10 @@ export function SidebarNav() {
               <SidebarMenuItem key={link.href}>
                 <Link href={link.href} passHref>
                   <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <link.icon/>
-                    <span>{link.label}</span>
+                    <>
+                      <link.icon/>
+                      <span>{link.label}</span>
+                    </>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
@@ -101,8 +106,10 @@ export function SidebarNav() {
                <SidebarMenuItem key={link.href}>
                 <Link href={link.href} passHref>
                   <SidebarMenuButton isActive={isActive(link.href)} asChild>
-                    <link.icon/>
-                    <span>{link.label}</span>
+                    <>
+                      <link.icon/>
+                      <span>{link.label}</span>
+                    </>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
