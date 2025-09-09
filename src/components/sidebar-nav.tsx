@@ -55,7 +55,7 @@ export function SidebarNav() {
 
   const adminLinks = [
     { href: '/dashboard/schedule', label: 'Scheduling', icon: Calendar },
-    { href: '/dashboard/users', label: 'User Management', icon: Users },
+    { href: '/dashboard/user-management', label: 'User Management', icon: Users },
   ];
 
 
