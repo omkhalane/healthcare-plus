@@ -18,6 +18,7 @@ import { useEffect, useState } from 'react';
 
 const pathToTitle: { [key: string]: string } = {
   '/dashboard': 'Dashboard',
+  '/dashboard/virtual-visit': 'Virtual Visit',
   '/patient': 'Patient Portal',
   '/patient/symptom-checker': 'Symptom Checker',
   '/patient/virtual-visit': 'Virtual Visit',

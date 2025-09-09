@@ -50,6 +50,7 @@ export function SidebarNav() {
     { href: '/dashboard/notes', label: 'AI Notes', icon: Wand2 },
     { href: '/dashboard/decision-support', label: 'Decision Support', icon: ShieldAlert },
     { href: '/dashboard/schedule', label: 'Scheduling', icon: Calendar },
+    { href: '/dashboard/virtual-visit', label: 'Virtual Visit', icon: Video },
     { href: '/dashboard/user-management', label: 'User Management', icon: Users },
   ];
 
