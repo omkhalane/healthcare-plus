@@ -188,7 +188,7 @@ export default function VirtualVisitPage() {
                 </div>
             </div>
         </CardHeader>
-        <CardContent className="flex-grow space-y-4 overflow-y-auto">
+        <CardContent className="flex-grow space-y-4 overflow-y-auto p-4">
         {messages.map((msg, index) => (
             <div key={index} className={`flex items-end gap-2 ${msg.sender === 'patient' ? 'justify-end' : ''}`}>
             {msg.sender === 'doctor' && (
