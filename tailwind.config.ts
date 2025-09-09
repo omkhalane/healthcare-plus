@@ -127,7 +127,7 @@ export default {
         'fade-in': 'fade-in 0.5s ease-out forwards',
         'slide-in-up': 'slide-in-up 0.5s ease-out forwards',
         'glow': 'glow 1.5s ease-in-out infinite',
-        'gradient-xy': 'gradient-xy 15s ease infinite',
+        'gradient-xy': 'gradient-xy 5s ease infinite',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
       },
     },
