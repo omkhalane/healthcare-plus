@@ -33,7 +33,7 @@ import { useUserRole } from '@/context/UserRoleContext';
 export function SidebarNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const { userRole, setUserRole } = useUserRole();
+  const { userRole, setUserRole, loading } = useUserRole();
 
   const patientLinks = [
     { href: '/patient', label: 'My Dashboard', icon: LayoutDashboard },
@@ -72,10 +72,16 @@ export function SidebarNav() {
       </SidebarMenuItem>
     ));
   };
-
-  if (!userRole) {
-    return null; // Don't render sidebar if no user role is set (e.g., on login page)
+  
+  // This check prevents rendering a sidebar on pages that shouldn't have one, like login.
+  const isDashboardOrPatientPage = pathname.startsWith('/dashboard') || pathname.startsWith('/patient');
+  if (loading || !isDashboardOrPatientPage) {
+    // Return a placeholder or null if still loading or not on a relevant page
+    // On dashboard/patient pages, it's better to show a skeleton or nothing briefly
+    // than to cause layout shifts by returning null.
+    if (!isDashboardOrPatientPage) return null;
   }
+
 
   return (
     <>
