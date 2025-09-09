@@ -51,9 +51,8 @@ export default function LoginPage() {
                 <h1 className="text-2xl font-bold text-primary">CareNexus</h1>
             </div>
         </div>
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="patient">Patient</TabsTrigger>
-          <TabsTrigger value="clinician">Clinician</TabsTrigger>
           <TabsTrigger value="admin">Admin</TabsTrigger>
         </TabsList>
         <TabsContent value="patient">
@@ -68,29 +67,6 @@ export default function LoginPage() {
               <div className="space-y-1">
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" type="email" defaultValue="patient@example.com" />
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" defaultValue="password" />
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" onClick={handleLogin}>Login</Button>
-            </CardFooter>
-          </Card>
-        </TabsContent>
-        <TabsContent value="clinician">
-          <Card>
-            <CardHeader>
-              <CardTitle>Clinician Login</CardTitle>
-              <CardDescription>
-                Access patient records and manage your schedule.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="space-y-1">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" defaultValue="doctor@example.com" />
               </div>
               <div className="space-y-1">
                 <Label htmlFor="password">Password</Label>

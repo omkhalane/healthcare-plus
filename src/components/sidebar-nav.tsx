@@ -48,12 +48,6 @@ export function SidebarNav() {
     { href: '/patient/medical-records', label: 'Medical Records', icon: FileText },
   ];
 
-  const clinicianLinks = [
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/dashboard/notes', label: 'AI-Assisted Notes', icon: FileText },
-    { href: '/dashboard/decision-support', label: 'Decision Support', icon: AlertTriangle },
-  ];
-
   const adminLinks = [
     { href: '/dashboard/schedule', label: 'Scheduling', icon: Calendar },
     { href: '/dashboard/user-management', label: 'User Management', icon: Users },
@@ -96,15 +90,6 @@ export function SidebarNav() {
           <SidebarGroupLabel className="flex items-center"><User className="mr-2"/>Patient</SidebarGroupLabel>
           <SidebarMenu>
             {renderLinks(patientLinks)}
-          </SidebarMenu>
-        </SidebarGroup>
-        )}
-
-        {(!userRole || userRole === 'clinician') && (
-        <SidebarGroup>
-          <SidebarGroupLabel className="flex items-center"><BriefcaseMedical className="mr-2"/>Clinician</SidebarGroupLabel>
-          <SidebarMenu>
-            {renderLinks(clinicianLinks)}
           </SidebarMenu>
         </SidebarGroup>
         )}

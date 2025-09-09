@@ -8,10 +8,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { MoreHorizontal, UserPlus } from "lucide-react";
 
 const users = [
-  { id: 1, name: 'Dr. James Chen', email: 'james.chen@clinic.com', role: 'Clinician', status: 'Active' },
   { id: 2, name: 'Alexandra Miles', email: 'alex.miles@example.com', role: 'Patient', status: 'Active' },
   { id: 3, name: 'Admin User', email: 'admin@clinic.com', role: 'Admin', status: 'Active' },
-  { id: 4, name: 'Dr. Isabella Rodriguez', email: 'isabella.r@clinic.com', role: 'Clinician', status: 'Inactive' },
 ];
 
 export default function UserManagementPage() {
@@ -44,7 +42,7 @@ export default function UserManagementPage() {
                 <TableCell className="font-medium">{user.name}</TableCell>
                 <TableCell>{user.email}</TableCell>
                 <TableCell>
-                  <Badge variant={user.role === 'Admin' ? 'default' : user.role === 'Clinician' ? 'secondary' : 'outline'}>{user.role}</Badge>
+                  <Badge variant={user.role === 'Admin' ? 'default' : 'outline'}>{user.role}</Badge>
                 </TableCell>
                 <TableCell>
                     <Badge variant={user.status === 'Active' ? 'outline' : 'destructive'} className={user.status === 'Active' ? 'border-green-500 text-green-500' : ''}>
