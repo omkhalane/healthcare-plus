@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, HeartPulse, Stethoscope, Video } from 'lucide-react';
 import { Icons } from '@/components/icons';
+import Image from 'next/image';
 
 const features = [
   {
@@ -81,7 +82,7 @@ export default function Home() {
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <img src="https://picsum.photos/600/400" alt="Doctor consulting patient online" data-ai-hint="telehealth online" className="rounded-lg shadow-2xl" />
+              <Image src="https://picsum.photos/600/400" alt="Doctor consulting patient online" data-ai-hint="telehealth online" className="rounded-lg shadow-2xl" width={600} height={400} />
             </div>
             <div>
               <h3 className="text-3xl font-bold">For Patients and Providers</h3>

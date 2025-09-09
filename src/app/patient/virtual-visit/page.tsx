@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useRef, FormEvent } from "react";
@@ -9,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Mic, MicOff, Video, VideoOff, PhoneOff, Send, Paperclip } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import Image from "next/image";
 
 interface ChatMessage {
     sender: 'doctor' | 'patient';
@@ -91,7 +91,7 @@ export default function VirtualVisitPage() {
       <div className="lg:col-span-2 flex flex-col">
         <Card className="flex-grow relative">
           <div className="bg-muted w-full h-full rounded-lg flex items-center justify-center">
-            <img src="https://picsum.photos/seed/doctor-telehealth/800/600" data-ai-hint="doctor portrait" alt="Doctor on video call" className="object-cover w-full h-full rounded-lg" />
+            <Image src="https://picsum.photos/seed/doctor-telehealth/800/600" data-ai-hint="doctor portrait" alt="Doctor on video call" className="object-cover w-full h-full rounded-lg" width={800} height={600} />
             <div className="absolute top-4 left-4 p-2 bg-background/50 backdrop-blur-sm rounded-lg">
                 <p className="font-semibold">Dr. Isabella Rodriguez</p>
                 <p className="text-sm text-muted-foreground">Cardiologist</p>
