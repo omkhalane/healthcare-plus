@@ -48,7 +48,9 @@ const symptomCheckerPrompt = ai.definePrompt({
   Based on the provided symptoms, vitals, and images, determine the urgency level of the condition (emergency, see PCP, televisit, or self-care), suggest next steps for the patient, and identify any red flag alerts that need immediate attention.
 
   Symptoms: {{{symptoms}}}
+  {{#if vitals}}
   Vitals: {{{vitals}}}
+  {{/if}}
   {{#if images}}
   Images:
   {{#each images}}

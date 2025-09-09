@@ -45,6 +45,7 @@ export function SidebarNav() {
     { href: '/patient', label: 'My Dashboard', icon: LayoutDashboard },
     { href: '/patient/symptom-checker', label: 'Symptom Checker', icon: Stethoscope },
     { href: '/patient/virtual-visit', label: 'Virtual Visit', icon: Video },
+    { href: '/patient/medical-records', label: 'Medical Records', icon: FileText },
   ];
 
   const clinicianLinks = [

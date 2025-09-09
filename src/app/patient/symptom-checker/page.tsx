@@ -9,13 +9,16 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader2, Stethoscope, AlertTriangle, ListChecks, HeartPulse, ShieldAlert } from 'lucide-react';
+import { Loader2, Stethoscope, AlertTriangle, ListChecks, HeartPulse, ShieldAlert, Upload } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
 const formSchema = z.object({
   symptoms: z.string().min(10, 'Please describe your symptoms in at least 10 characters.'),
+  vitals: z.string().optional(),
+  images: z.custom<FileList>().optional(),
 });
 
 const UrgencyInfo = {
@@ -54,14 +57,36 @@ export default function SymptomCheckerPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       symptoms: '',
+      vitals: '',
     },
+  });
+
+  const fileRef = form.register("images");
+
+  const toBase64 = (file: File): Promise<string> => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = error => reject(error);
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     setResult(null);
     try {
-      const output = await checkSymptoms({ symptoms: values.symptoms });
+      let imagePromises: Promise<string>[] = [];
+      if (values.images) {
+        for (let i = 0; i < values.images.length; i++) {
+            imagePromises.push(toBase64(values.images[i]));
+        }
+      }
+      const imageStrings = await Promise.all(imagePromises);
+
+      const output = await checkSymptoms({ 
+        symptoms: values.symptoms,
+        vitals: values.vitals,
+        images: imageStrings,
+      });
       setResult(output);
     } catch (error) {
       console.error('AI error:', error);
@@ -84,7 +109,7 @@ export default function SymptomCheckerPage() {
         </CardHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardContent>
+            <CardContent className="space-y-4">
               <FormField
                 control={form.control}
                 name="symptoms"
@@ -94,9 +119,39 @@ export default function SymptomCheckerPage() {
                     <FormControl>
                       <Textarea
                         placeholder="e.g., I have a sharp pain in my chest, and I'm feeling short of breath..."
-                        className="min-h-[200px]"
+                        className="min-h-[150px]"
                         {...field}
                       />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="vitals"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Vitals (Optional)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., Temperature: 100.4°F, BP: 120/80 mmHg" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="images"
+                render={({ field }) => (
+                   <FormItem>
+                    <FormLabel>Upload Images (Optional)</FormLabel>
+                    <FormDescription>You can upload images of affected areas (e.g., rashes, swelling).</FormDescription>
+                    <FormControl>
+                        <div className="relative">
+                            <Upload className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                            <Input type="file" multiple className="pl-10" {...fileRef} />
+                        </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
