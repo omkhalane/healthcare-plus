@@ -36,6 +36,18 @@ export default function UserManagementPage() {
     setUsers([...users, newUser]);
     setIsDialogOpen(false);
   };
+
+  const toggleUserStatus = (userId: number) => {
+    setUsers(users.map(user =>
+      user.id === userId
+        ? { ...user, status: user.status === 'Active' ? 'Inactive' : 'Active' }
+        : user
+    ));
+  };
+
+  const deleteUser = (userId: number) => {
+    setUsers(users.filter(user => user.id !== userId));
+  };
   
   return (
     <Card>
@@ -123,8 +135,10 @@ export default function UserManagementPage() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>Deactivate</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => toggleUserStatus(user.id)}>
+                        {user.status === 'Active' ? 'Deactivate' : 'Activate'}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="text-destructive" onClick={() => deleteUser(user.id)}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
