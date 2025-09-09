@@ -48,7 +48,7 @@ export default function LoginPage() {
     <div className="relative flex items-center justify-center min-h-screen w-full overflow-hidden">
         <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-100 via-purple-100 to-pink-200 animate-gradient-xy"></div>
         <div className="relative z-10 w-full max-w-md px-4">
-            <Tabs defaultValue="patient" className="w-full animate-fade-in-up" onValue-change={handleTabChange}>
+            <Tabs defaultValue="patient" className="w-full animate-fade-in-up" onValueChange={handleTabChange}>
                 <div className="flex justify-center mb-6">
                     <div className="flex items-center gap-3">
                         <Icons.logo className="h-10 w-10 text-primary" />
