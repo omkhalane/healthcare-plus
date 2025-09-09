@@ -42,9 +42,9 @@ export function SidebarNav() {
   }, [pathname]);
 
   const patientLinks = [
-    { href: '/dashboard/patient', label: 'My Dashboard', icon: LayoutDashboard },
-    { href: '/dashboard/symptom-checker', label: 'Symptom Checker', icon: Stethoscope },
-    { href: '/dashboard/virtual-visit', label: 'Virtual Visit', icon: Video },
+    { href: '/patient', label: 'My Dashboard', icon: LayoutDashboard },
+    { href: '/patient/symptom-checker', label: 'Symptom Checker', icon: Stethoscope },
+    { href: '/patient/virtual-visit', label: 'Virtual Visit', icon: Video },
   ];
 
   const clinicianLinks = [

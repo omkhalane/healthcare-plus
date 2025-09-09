@@ -52,7 +52,7 @@ export default function PatientPortalPage() {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4">
             <Button variant="outline" className="h-20 flex-col gap-1" asChild>
-              <Link href="/dashboard/symptom-checker">
+              <Link href="/patient/symptom-checker">
                 <Stethoscope className="h-6 w-6" />
                 <span>Symptom Check</span>
               </Link>

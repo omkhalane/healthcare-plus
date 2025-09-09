@@ -32,7 +32,7 @@ export default function LoginPage() {
     });
     
     if (role === 'patient') {
-      router.push('/dashboard/patient');
+      router.push('/patient');
     } else {
       router.push('/dashboard');
     }

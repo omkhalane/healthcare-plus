@@ -16,9 +16,9 @@ import { Home, LogOut, Settings } from 'lucide-react';
 
 const pathToTitle: { [key: string]: string } = {
   '/dashboard': 'Dashboard',
-  '/dashboard/patient': 'Patient Portal',
-  '/dashboard/symptom-checker': 'Symptom Checker',
-  '/dashboard/virtual-visit': 'Virtual Visit',
+  '/patient': 'Patient Portal',
+  '/patient/symptom-checker': 'Symptom Checker',
+  '/patient/virtual-visit': 'Virtual Visit',
   '/dashboard/notes': 'AI-Assisted Notes',
   '/dashboard/decision-support': 'Clinical Decision Support',
   '/dashboard/schedule': 'Scheduling',
