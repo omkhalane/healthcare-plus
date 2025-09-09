@@ -12,22 +12,19 @@ import {
   SidebarFooter,
 } from '@/components/ui/sidebar';
 import {
-  BriefcaseMedical,
   Calendar,
-  HeartPulse,
   LayoutDashboard,
   LogOut,
   Settings,
-  ShieldCheck,
   Stethoscope,
   User,
   Video,
   FileText,
-  AlertTriangle,
   Users,
+  Wand2,
+  ShieldAlert,
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
-import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import React, { useEffect, useState } from 'react';
 
@@ -49,6 +46,9 @@ export function SidebarNav() {
   ];
 
   const adminLinks = [
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/dashboard/notes', label: 'AI Notes', icon: Wand2 },
+    { href: '/dashboard/decision-support', label: 'Decision Support', icon: ShieldAlert },
     { href: '/dashboard/schedule', label: 'Scheduling', icon: Calendar },
     { href: '/dashboard/user-management', label: 'User Management', icon: Users },
   ];
