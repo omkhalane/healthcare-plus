@@ -58,9 +58,11 @@ export default function PatientPortalPage() {
                 <span>Symptom Check</span>
               </Link>
             </Button>
-            <Button variant="outline" className="h-20 flex-col gap-1">
-              <Calendar className="h-6 w-6" />
-              <span>New Appointment</span>
+            <Button variant="outline" className="h-20 flex-col gap-1" asChild>
+              <Link href="/patient/virtual-visit">
+                <Calendar className="h-6 w-6" />
+                <span>New Appointment</span>
+              </Link>
             </Button>
           </CardContent>
         </Card>
