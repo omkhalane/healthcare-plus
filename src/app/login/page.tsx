@@ -51,7 +51,7 @@ export default function LoginPage() {
         </div>
         <TabsList className="grid w-full grid-cols-2 bg-muted/50">
           <TabsTrigger value="patient">Patient</TabsTrigger>
-          <TabsTrigger value="admin">Admin</TabsTrigger>
+          <TabsTrigger value="admin">Admin / Doctor</TabsTrigger>
         </TabsList>
         <TabsContent value="patient">
           <Card className="bg-white/60 backdrop-blur-sm">
@@ -63,12 +63,12 @@ export default function LoginPage() {
             </CardHeader>
             <CardContent className="space-y-2">
               <div className="space-y-1">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" defaultValue="patient@example.com" />
+                <Label htmlFor="email-patient">Email</Label>
+                <Input id="email-patient" type="email" defaultValue="patient@example.com" />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" defaultValue="password" />
+                <Label htmlFor="password-patient">Password</Label>
+                <Input id="password-patient" type="password" defaultValue="password" />
               </div>
             </CardContent>
             <CardFooter>
@@ -79,19 +79,19 @@ export default function LoginPage() {
         <TabsContent value="admin">
           <Card className="bg-white/60 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Admin Login</CardTitle>
+              <CardTitle>Admin & Doctor Login</CardTitle>
               <CardDescription>
-                Manage users and system settings.
+                Access the clinician dashboard and manage the system.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
               <div className="space-y-1">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" defaultValue="admin@example.com" />
+                <Label htmlFor="email-admin">Email</Label>
+                <Input id="email-admin" type="email" defaultValue="admin@example.com" />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" defaultValue="password" />
+                <Label htmlFor="password-admin">Password</Label>
+                <Input id="password-admin" type="password" defaultValue="password" />
               </div>
             </CardContent>
             <CardFooter>
