@@ -106,7 +106,7 @@ export default function Home() {
                  <div className="absolute inset-[-4px] bg-gradient-to-r from-purple-500 via-blue-500 to-green-500 rounded-2xl blur-xl opacity-75 animate-gradient-xy"></div>
                  <div className="relative z-10 p-1">
                       <Image 
-                          src="/images/2.png"
+                          src="/images/1.png"
                           alt="AI Healthcare Platform"
                           data-ai-hint="dashboard analytics"
                           width={600}
@@ -143,8 +143,8 @@ export default function Home() {
                      <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.</p>
                      <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
                         <Image  src="/images/3.png" alt="Productivity 1" data-ai-hint="dashboard analytics" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/4.png" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/5.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/4.png" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={300} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/5.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2"/>
                        
                      </div>
                 </div>
@@ -207,13 +207,13 @@ export default function Home() {
             </div>
             <div className="relative rounded-2xl shadow-2xl animate-slide-in-up">
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
-               <div className="relative z-10 p-4 bg-black rounded-2xl">
+               <div className="relative z-10 p-2 bg-black rounded-2xl">
                     <Image 
                        src="/images/8.png"
                         alt="Dark mode dashboard screenshot"
                         data-ai-hint="dashboard dark mode"
-                        width={1200}
-                        height={600}
+                        width={1000}
+                        height={500}
                         className="rounded-xl"
                     />
                </div>
