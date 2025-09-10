@@ -106,11 +106,11 @@ export default function Home() {
                  <div className="absolute inset-[-4px] bg-gradient-to-r from-purple-500 via-blue-500 to-green-500 rounded-2xl blur-xl opacity-75 animate-gradient-xy"></div>
                  <div className="relative z-10 p-1">
                       <Image 
-                          src="/images/1.png"
+                          src="/images/2.png"
                           alt="AI Healthcare Platform"
                           data-ai-hint="dashboard analytics"
-                          width={800}
-                          height={600}
+                          width={600}
+                          height={400}
                           className="rounded-2xl shadow-2xl"
                       />
                  </div>
@@ -132,8 +132,8 @@ export default function Home() {
                             alt="AI Clinical Decision Support Screenshot" 
                             data-ai-hint="medical chart analytics"
                             className="rounded-lg shadow-2xl" 
-                            width={550} 
-                            height={310} 
+                            width={500} 
+                            height={281} 
                         />
                     </div>
                 </div>
