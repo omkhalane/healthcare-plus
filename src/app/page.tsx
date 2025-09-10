@@ -126,7 +126,7 @@ export default function Home() {
           </div>
         </section>
         
-        <section id="highlights" className="py-20 bg-background">
+        <section id="highlights" className="py-20 bg-[#020817] text-white">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                     <div className="animate-slide-in-up">
