@@ -187,7 +187,7 @@ export default function Home() {
                 Our platform is designed to streamline workflows and improve health outcomes for everyone involved.
               </p>
             </div>
-            <div className="relative bg-black rounded-2xl shadow-2xl animate-slide-in-up">
+            <div className="relative rounded-2xl shadow-2xl animate-slide-in-up">
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
                <div className="relative z-10">
                     <Image 
@@ -196,7 +196,7 @@ export default function Home() {
                         data-ai-hint="dashboard dark mode"
                         width={1200}
                         height={600}
-                        className="rounded-2xl border-8 border-black"
+                        className="rounded-2xl"
                     />
                </div>
             </div>
