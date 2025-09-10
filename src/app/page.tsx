@@ -64,6 +64,8 @@ const testimonials = [
 ]
 
 export default function Home() {
+  const heroWords = "AI-Powered Healthcare Platform".split(" ");
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
@@ -78,15 +80,17 @@ export default function Home() {
 
       <main className="flex-grow">
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 z-0 bg-gradient-to-b from-purple-50 via-blue-50 to-white animate-gradient-xy"></div>
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-blue-50 via-purple-50 to-white animate-gradient-xy"></div>
           <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
-            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground animate-fade-in">
-              AI-Powered Healthcare Platform
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
+              {heroWords.map((word, i) => (
+                <span key={i} className="inline-block animate-fade-in-up" style={{ animationDelay: `${i * 150}ms`}}>{word}&nbsp;</span>
+              ))}
             </h2>
-            <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '200ms' }}>
+            <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '800ms' }}>
               Empowering clinicians with AI to deliver better patient outcomes.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '400ms' }}>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '1000ms' }}>
               <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
                 <Link href="/dashboard">Get Started</Link>
               </Button>

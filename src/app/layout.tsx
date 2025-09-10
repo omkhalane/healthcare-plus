@@ -1,6 +1,6 @@
 
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from "@/components/ui/toaster"
@@ -11,11 +11,10 @@ export const metadata: Metadata = {
   description: 'An intelligent healthcare platform for patients, clinicians, and care teams.',
 };
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-poppins',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900']
+  variable: '--font-inter',
 });
 
 export default function RootLayout({
@@ -25,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn("min-h-screen bg-background font-body antialiased", poppins.variable)}>
+      <body className={cn("min-h-screen bg-background font-body antialiased", inter.variable)}>
         <UserRoleProvider>
           <div className="relative flex min-h-screen flex-col">
             {children}
