@@ -8,35 +8,6 @@ import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
-const productHighlights = [
-  {
-    title: 'Unmatched Productivity',
-    description: 'Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.',
-    images: [
-      {
-        src: 'https://picsum.photos/seed/productivity-1/600/400',
-        alt: 'Dashboard view',
-        aiHint: 'dashboard analytics graphs',
-      },
-      {
-        src: 'https://picsum.photos/seed/productivity-2/600/400',
-        alt: 'Patient chart',
-        aiHint: 'medical chart interface',
-      },
-       {
-        src: 'https://picsum.photos/seed/productivity-3/600/400',
-        alt: 'Scheduling interface',
-        aiHint: 'calendar schedule planner',
-      },
-       {
-        src: 'https://picsum.photos/seed/productivity-4/600/400',
-        alt: 'AI analysis',
-        aiHint: 'abstract data visualization',
-      },
-    ]
-  }
-];
-
 const features = [
   {
     icon: <ShieldCheck className="h-8 w-8 text-primary" />,
@@ -156,7 +127,11 @@ export default function Home() {
                      </div>
                 </div>
                  <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="animate-slide-in-up">
+                    <div className="animate-slide-in-up order-last md:order-first">
+                        <h3 className="text-3xl font-bold">AI-Symptom Checker</h3>
+                        <p className="text-muted-foreground mt-4 mb-6">Empower patients with an intelligent tool to check their symptoms and get guidance on the appropriate next steps for care.</p>
+                    </div>
+                    <div className="animate-slide-in-up order-first md:order-last">
                         <Image 
                             src="https://picsum.photos/seed/symptom-checker/600/400"
                             alt="AI Symptom Checker Screenshot" 
@@ -165,10 +140,6 @@ export default function Home() {
                             width={600} 
                             height={400} 
                         />
-                    </div>
-                    <div className="animate-slide-in-up">
-                        <h3 className="text-3xl font-bold">AI-Symptom Checker</h3>
-                        <p className="text-muted-foreground mt-4 mb-6">Empower patients with an intelligent tool to check their symptoms and get guidance on the appropriate next steps for care.</p>
                     </div>
                 </div>
             </div>
