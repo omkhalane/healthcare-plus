@@ -203,8 +203,49 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section id="collaboration" className="py-20 bg-background">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h3 className="text-3xl font-bold">Work together, like you're in the same room</h3>
+              <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
+                Our platform is designed to streamline workflows and improve health outcomes for everyone involved.
+              </p>
+            </div>
+            <div className="relative p-8 bg-black rounded-2xl shadow-2xl animate-slide-in-up">
+               <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl"></div>
+               <div className="relative z-10">
+                    <Image 
+                        src="https://picsum.photos/seed/dashboard-dark/1200/600"
+                        alt="Dark mode dashboard screenshot"
+                        data-ai-hint="dashboard dark mode"
+                        width={1200}
+                        height={600}
+                        className="rounded-lg border-4 border-white/10"
+                    />
+               </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-center">
+                <div className="animate-slide-in-up" style={{ animationDelay: '100ms' }}>
+                    <ShieldCheck className="h-10 w-10 text-primary mx-auto mb-4" />
+                    <h4 className="font-semibold text-lg">For Patients and Providers</h4>
+                    <p className="text-muted-foreground text-sm">Manage your health journey with easy access to records, appointments, and AI-driven insights.</p>
+                </div>
+                <div className="animate-slide-in-up" style={{ animationDelay: '200ms' }}>
+                    <BotMessageSquare className="h-10 w-10 text-primary mx-auto mb-4" />
+                    <h4 className="font-semibold text-lg">Assist Clinicians</h4>
+                    <p className="text-muted-foreground text-sm">Reduce administrative burden with AI-assisted notes, decision support, and automated workflows.</p>
+                </div>
+                 <div className="animate-slide-in-up" style={{ animationDelay: '300ms' }}>
+                    <Users className="h-10 w-10 text-primary mx-auto mb-4" />
+                    <h4 className="font-semibold text-lg">Coordinate Care Teams</h4>
+                    <p className="text-muted-foreground text-sm">Enable seamless collaboration between PCPs, specialists, and nurses with shared care plans.</p>
+                </div>
+            </div>
+          </div>
+        </section>
         
-        <section id="testimonials" className="py-20 bg-background">
+        <section id="testimonials" className="py-20 bg-muted">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                  <div className="text-center mb-12">
                     <h3 className="text-3xl font-bold">Trusted by Healthcare Professionals</h3>
@@ -220,7 +261,7 @@ export default function Home() {
                         {testimonials.map((testimonial, index) => (
                         <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                             <div className="p-1 h-full">
-                            <Card className="bg-muted/50 flex flex-col justify-between h-full">
+                            <Card className="bg-background/50 flex flex-col justify-between h-full">
                                 <CardContent className="p-8 flex-grow">
                                     <p className="italic">"{testimonial.quote}"</p>
                                 </CardContent>
