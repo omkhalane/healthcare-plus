@@ -134,6 +134,10 @@ export default {
           '50%': { 'background-position': '100% 50%' },
           '100%': { 'background-position': '0% 50%' },
         },
+        'running-border': {
+            '0%': { transform: 'rotate(0deg)' },
+            '100%': { transform: 'rotate(360deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -145,6 +149,7 @@ export default {
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
         'button-glow': 'button-glow 2.5s ease-in-out infinite',
         'golden-glow': 'golden-glow 3s linear infinite',
+        'running-border': 'running-border 3s linear infinite',
       },
     },
   },

@@ -9,8 +9,6 @@ import { Icons } from '@/components/icons';
 import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useRef } from 'react';
-import Autoplay from 'embla-carousel-autoplay';
 
 const features = [
   {
@@ -68,8 +66,6 @@ const testimonials = [
 ]
 
 export default function Home() {
-  const autoplayPlugin = useRef(Autoplay({ delay: 3000, stopOnInteraction: true }));
-
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
@@ -95,10 +91,12 @@ export default function Home() {
                     Empowering clinicians with cutting-edge AI to streamline workflows, enhance decision-making, and deliver superior patient outcomes.
                   </p>
                   <div className="mt-8">
-                    <Button size="lg" asChild className="relative overflow-hidden group">
+                    <Button size="lg" asChild className="relative overflow-hidden group bg-black text-white hover:bg-black/90 p-[2px]">
                       <Link href="/dashboard">
-                        <span className="absolute inset-[-2px] bg-gradient-to-r from-yellow-400 via-orange-500 to-yellow-400 animate-golden-glow group-hover:animate-none group-hover:opacity-75 transition-opacity"></span>
-                        <span className="relative z-10">Get Started</span>
+                        <span className="absolute inset-[-1000%] animate-[running-border_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+                        <div className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-md bg-black px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+                            Get Started
+                        </div>
                       </Link>
                     </Button>
                   </div>
@@ -245,7 +243,6 @@ export default function Home() {
                     <h3 className="text-3xl font-bold">Trusted by Healthcare Professionals</h3>
                 </div>
                  <Carousel
-                    plugins={[autoplayPlugin.current]}
                     opts={{
                         align: "start",
                         loop: true,
@@ -256,7 +253,7 @@ export default function Home() {
                         {testimonials.map((testimonial, index) => (
                         <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                             <div className="p-1 h-full">
-                            <Card className="bg-black border-border/20 text-white flex flex-col justify-between h-full">
+                            <Card className="flex flex-col justify-between h-full">
                                 <CardContent className="p-8 flex-grow">
                                     <p className="italic">"{testimonial.quote}"</p>
                                 </CardContent>
