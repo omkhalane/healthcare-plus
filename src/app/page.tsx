@@ -80,7 +80,7 @@ export default function Home() {
 
       <main className="flex-grow">
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 z-0 bg-gradient-to-b from-blue-50 via-purple-50 to-white animate-gradient-xy"></div>
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-50/50 via-purple-50/50 to-white animate-gradient-xy"></div>
           <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
             <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
               {heroWords.map((word, i) => (
@@ -187,7 +187,7 @@ export default function Home() {
                 Our platform is designed to streamline workflows and improve health outcomes for everyone involved.
               </p>
             </div>
-            <div className="relative p-8 bg-black rounded-2xl shadow-2xl animate-slide-in-up">
+            <div className="relative bg-black rounded-2xl shadow-2xl animate-slide-in-up">
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
                <div className="relative z-10">
                     <Image 
@@ -196,7 +196,7 @@ export default function Home() {
                         data-ai-hint="dashboard dark mode"
                         width={1200}
                         height={600}
-                        className="rounded-lg border-4 border-white/10"
+                        className="rounded-2xl border-8 border-black"
                     />
                </div>
             </div>
