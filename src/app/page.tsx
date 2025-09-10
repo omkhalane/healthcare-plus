@@ -93,7 +93,7 @@ export default function Home() {
                   </p>
                   <div className="mt-8">
                     <Button size="lg" asChild className="relative overflow-hidden group bg-black text-white hover:bg-black/90 p-[2px]">
-                      <Link href="/dashboard">
+                       <Link href="/dashboard">
                         <span className="absolute inset-[-1000%] animate-[running-border_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
                         <div className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-md bg-black px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
                         Get Started
@@ -143,9 +143,9 @@ export default function Home() {
                      <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.</p>
                      <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
                         <Image  src="/images/6.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2 md:col-span-2"/>
-                        <Image  src="/images/3.png" alt="Productivity 1" data-ai-hint="dashboard analytics" width={1200} height={800} className="rounded-lg shadow-lg col-span-2 md:col-span-2"/>
+                        <Image  src="/images/3.png" alt="Productivity 1" data-ai-hint="dashboard analytics" width={1200} height={800} className="rounded-lg shadow-lg col-span-2 md:col-span-2 mt-20 md:mt-0"/>
                         <Image  src="/images/4.png" alt="Productivity 4" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/5.png" alt="Productivity 2" data-ai-hint="medical chart" width={1200} height={300} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/5.png" alt="Productivity 2" data-ai-hint="medical chart" width={1200} height={300} className="rounded-lg shadow-lg col-span-2 -mt-20 md:mt-0"/>
                      </div>
                 </div>
                  <div className="grid md:grid-cols-2 gap-12 items-center">
