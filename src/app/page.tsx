@@ -91,10 +91,10 @@ export default function Home() {
               Empowering clinicians with AI to deliver better patient outcomes.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '1000ms' }}>
-              <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
+              <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform animate-button-glow">
                 <Link href="/dashboard">Get Started</Link>
               </Button>
-               <Button size="lg" variant="outline" asChild className="bg-white/50 backdrop-blur-sm">
+               <Button size="lg" variant="outline" asChild className="bg-white/50 backdrop-blur-sm transform hover:scale-105 transition-transform">
                 <Link href="#">Book Demo</Link>
               </Button>
             </div>
@@ -188,7 +188,7 @@ export default function Home() {
               </p>
             </div>
             <div className="relative p-8 bg-black rounded-2xl shadow-2xl animate-slide-in-up">
-               <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl"></div>
+               <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
                <div className="relative z-10">
                     <Image 
                         src="https://picsum.photos/seed/dashboard-dark/1200/600"
@@ -265,7 +265,7 @@ export default function Home() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <h3 className="text-3xl font-bold">If you’re looking for a new workflow, let’s talk.</h3>
                 <div className="mt-8">
-                    <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
+                    <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform animate-button-glow">
                         <Link href="/login">Get Started</Link>
                     </Button>
                 </div>

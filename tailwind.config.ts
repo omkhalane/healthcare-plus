@@ -120,6 +120,14 @@ export default {
                 transform: 'translateY(0)'
             },
         },
+        'button-glow': {
+          '0%, 100%': {
+            boxShadow: '0 0 5px hsl(var(--accent)), 0 0 10px hsl(var(--primary))',
+          },
+          '50%': {
+            boxShadow: '0 0 20px hsl(var(--accent)), 0 0 30px hsl(var(--primary))',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -129,6 +137,7 @@ export default {
         'glow': 'glow 1.5s ease-in-out infinite',
         'gradient-xy': 'gradient-xy 5s ease infinite',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
+        'button-glow': 'button-glow 2.5s ease-in-out infinite',
       },
     },
   },
