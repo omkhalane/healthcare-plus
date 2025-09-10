@@ -10,33 +10,31 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const productHighlights = [
   {
-    title: 'AI Clinical Decision Support',
-    description: 'Leverage AI to get real-time alerts on potential drug interactions and guideline discrepancies, enhancing patient safety.',
-    screenshotUrl: 'https://picsum.photos/seed/decision-support/600/400',
-    aiHint: 'medical dashboard chart',
-    align: 'left',
-  },
-  {
-    title: 'AI-Assisted Note Generation',
-    description: 'Automatically convert patient encounter transcripts into structured SOAP notes, suggesting relevant ICD and CPT codes to save time.',
-    screenshotUrl: 'https://picsum.photos/seed/ai-notes/600/400',
-    aiHint: 'medical notes interface',
-    align: 'right',
-  },
-  {
-    title: 'Seamless Virtual Visits',
-    description: 'Conduct secure, high-quality video consultations with integrated chat and file sharing, all within a unified platform.',
-    screenshotUrl: 'https://picsum.photos/seed/virtual-visit/600/400',
-    aiHint: 'video call interface',
-    align: 'left',
-  },
-   {
-    title: 'Unified Clinician Dashboard',
-    description: 'Get a comprehensive overview of daily appointments, pending tasks, patient alerts, and messages in one centralized dashboard.',
-    screenshotUrl: 'https://picsum.photos/seed/dashboard/600/400',
-    aiHint: 'dashboard analytics graphs',
-    align: 'right',
-  },
+    title: 'Unmatched Productivity',
+    description: 'Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.',
+    images: [
+      {
+        src: 'https://picsum.photos/seed/productivity-1/600/400',
+        alt: 'Dashboard view',
+        aiHint: 'dashboard analytics graphs',
+      },
+      {
+        src: 'https://picsum.photos/seed/productivity-2/600/400',
+        alt: 'Patient chart',
+        aiHint: 'medical chart interface',
+      },
+       {
+        src: 'https://picsum.photos/seed/productivity-3/600/400',
+        alt: 'Scheduling interface',
+        aiHint: 'calendar schedule planner',
+      },
+       {
+        src: 'https://picsum.photos/seed/productivity-4/600/400',
+        alt: 'AI analysis',
+        aiHint: 'abstract data visualization',
+      },
+    ]
+  }
 ];
 
 const features = [
@@ -48,12 +46,12 @@ const features = [
   {
     icon: <BotMessageSquare className="h-8 w-8 text-primary" />,
     title: 'AI-powered documentation',
-    description: 'Automate note-taking and coding to reduce administrative burden.',
+    description: 'Automate note-taking and coding.',
   },
   {
     icon: <Users className="h-8 w-8 text-primary" />,
     title: 'Secure patient data management',
-    description: 'Ensure patient data is always safe and compliant.',
+    description: 'Ensure patient data is always safe.',
   },
   {
     icon: <Video className="h-8 w-8 text-primary" />,
@@ -63,7 +61,7 @@ const features = [
   {
     icon: <Hospital className="h-8 w-8 text-primary" />,
     title: 'Scalable for hospitals & clinics',
-    description: 'A flexible platform that grows with your organization.',
+    description: 'A flexible platform that grows with you.',
   },
 ];
 
@@ -87,9 +85,9 @@ const testimonials = [
         avatar: "https://picsum.photos/seed/chen/100/100"
     },
      {
-        quote: "The user interface is incredibly intuitive, both for me and my elderly parents. Managing appointments and records has never been simpler.",
+        quote: "The user interface is incredibly intuitive. Managing appointments and records has never been simpler for our entire team.",
         name: "David L.",
-        role: "Patient",
+        role: "Clinic Administrator",
         avatar: "https://picsum.photos/seed/david/100/100"
     }
 ]
@@ -109,13 +107,13 @@ export default function Home() {
 
       <main className="flex-grow">
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-100 via-purple-100 to-pink-200 animate-gradient-xy"></div>
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-purple-50 via-blue-50 to-white animate-gradient-xy"></div>
           <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
             <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground animate-fade-in">
               AI-Powered Healthcare Platform
             </h2>
             <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '200ms' }}>
-              Smart clinical decision support, virtual visits, and automated medical documentation in one place.
+              Empowering clinicians with AI to deliver better patient outcomes.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '400ms' }}>
               <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
@@ -130,24 +128,49 @@ export default function Home() {
         
         <section id="highlights" className="py-20 bg-background">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-                {productHighlights.map((highlight, index) => (
-                    <div key={index} className={`grid md:grid-cols-2 gap-12 items-center ${highlight.align === 'right' ? 'md:grid-flow-col-dense' : ''}`}>
-                        <div className={`animate-slide-in-up ${highlight.align === 'right' ? 'md:col-start-2' : ''}`}>
-                            <h3 className="text-3xl font-bold">{highlight.title}</h3>
-                            <p className="text-muted-foreground mt-4 mb-6">{highlight.description}</p>
-                        </div>
-                        <div className={`animate-slide-in-up ${highlight.align === 'right' ? 'md:col-start-1' : ''}`}>
-                            <Image 
-                                src={highlight.screenshotUrl} 
-                                alt={`${highlight.title} Screenshot`} 
-                                data-ai-hint={highlight.aiHint}
-                                className="rounded-lg shadow-2xl" 
-                                width={600} 
-                                height={400} 
-                            />
-                        </div>
+                <div className="grid md:grid-cols-2 gap-12 items-center">
+                    <div className="animate-slide-in-up">
+                        <h3 className="text-3xl font-bold">AI Clinical Decision Support</h3>
+                        <p className="text-muted-foreground mt-4 mb-6">Leverage AI to get real-time alerts on potential drug interactions and guideline discrepancies, enhancing patient safety.</p>
                     </div>
-                ))}
+                    <div className="animate-slide-in-up">
+                        <Image 
+                            src="https://picsum.photos/seed/decision-support/600/400"
+                            alt="AI Clinical Decision Support Screenshot" 
+                            data-ai-hint="medical chart analytics"
+                            className="rounded-lg shadow-2xl" 
+                            width={600} 
+                            height={400} 
+                        />
+                    </div>
+                </div>
+
+                <div className="text-center">
+                     <h3 className="text-3xl font-bold">Unmatched Productivity</h3>
+                     <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.</p>
+                     <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <Image src="https://picsum.photos/seed/prod-1/600/400" alt="Productivity 1" data-ai-hint="dashboard analytics" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image src="https://picsum.photos/seed/prod-2/600/400" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image src="https://picsum.photos/seed/prod-3/600/400" alt="Productivity 3" data-ai-hint="calendar schedule" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image src="https://picsum.photos/seed/prod-4/600/400" alt="Productivity 4" data-ai-hint="data visualization" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                     </div>
+                </div>
+                 <div className="grid md:grid-cols-2 gap-12 items-center">
+                    <div className="animate-slide-in-up">
+                        <Image 
+                            src="https://picsum.photos/seed/symptom-checker/600/400"
+                            alt="AI Symptom Checker Screenshot" 
+                            data-ai-hint="leaf water drop"
+                            className="rounded-lg shadow-2xl" 
+                            width={600} 
+                            height={400} 
+                        />
+                    </div>
+                    <div className="animate-slide-in-up">
+                        <h3 className="text-3xl font-bold">AI-Symptom Checker</h3>
+                        <p className="text-muted-foreground mt-4 mb-6">Empower patients with an intelligent tool to check their symptoms and get guidance on the appropriate next steps for care.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -224,10 +247,10 @@ export default function Home() {
 
         <section id="cta" className="py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h3 className="text-3xl font-bold">Transform the way you deliver healthcare</h3>
+                <h3 className="text-3xl font-bold">If you’re looking for a new workflow, let’s talk.</h3>
                 <div className="mt-8">
                     <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform">
-                        <Link href="/login">Start Free Trial</Link>
+                        <Link href="/login">Get Started</Link>
                     </Button>
                 </div>
             </div>
