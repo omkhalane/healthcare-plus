@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -102,7 +103,7 @@ export default {
         },
         'gradient-xy': {
           '0%, 100%': {
-            'background-size':'400% 400%',
+            'background-size':'200% 200%',
             'background-position': 'left center'
           },
           '50%': {
@@ -128,6 +129,11 @@ export default {
             boxShadow: '0 0 20px hsl(var(--accent)), 0 0 30px hsl(var(--primary))',
           },
         },
+         'golden-glow': {
+          '0%': { 'background-position': '0% 50%' },
+          '50%': { 'background-position': '100% 50%' },
+          '100%': { 'background-position': '0% 50%' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -138,6 +144,7 @@ export default {
         'gradient-xy': 'gradient-xy 5s ease infinite',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
         'button-glow': 'button-glow 2.5s ease-in-out infinite',
+        'golden-glow': 'golden-glow 3s linear infinite',
       },
     },
   },

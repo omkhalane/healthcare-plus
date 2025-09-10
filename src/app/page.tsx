@@ -68,7 +68,6 @@ const testimonials = [
 ]
 
 export default function Home() {
-  const heroWords = "AI-Powered Healthcare Platform".split(" ");
   const autoplayPlugin = useRef(Autoplay({ delay: 3000, stopOnInteraction: true }));
 
   return (
@@ -85,23 +84,38 @@ export default function Home() {
 
       <main className="flex-grow">
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-50/50 via-purple-50/50 to-white animate-gradient-xy"></div>
-          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
-            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
-              {heroWords.map((word, i) => (
-                <span key={i} className="inline-block animate-fade-in-up" style={{ animationDelay: `${i * 150}ms`}}>{word}&nbsp;</span>
-              ))}
-            </h2>
-            <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '800ms' }}>
-              Empowering clinicians with AI to deliver better patient outcomes.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '1000ms' }}>
-              <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-white shadow-lg transform hover:scale-105 transition-transform animate-button-glow">
-                <Link href="/dashboard">Get Started</Link>
-              </Button>
-               <Button size="lg" variant="outline" asChild className="bg-white/50 backdrop-blur-sm transform hover:scale-105 transition-transform">
-                <Link href="#">Book Demo</Link>
-              </Button>
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-50/50 via-purple-50/50 to-white"></div>
+          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="text-left animate-fade-in">
+                  <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground">
+                    AI-Powered Healthcare Platform
+                  </h2>
+                  <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+                    Empowering clinicians with cutting-edge AI to streamline workflows, enhance decision-making, and deliver superior patient outcomes.
+                  </p>
+                  <div className="mt-8">
+                    <Button size="lg" asChild className="relative overflow-hidden group">
+                      <Link href="/dashboard">
+                        <span className="absolute inset-[-2px] bg-gradient-to-r from-yellow-400 via-orange-500 to-yellow-400 animate-golden-glow group-hover:animate-none group-hover:opacity-75 transition-opacity"></span>
+                        <span className="relative z-10">Get Started</span>
+                      </Link>
+                    </Button>
+                  </div>
+              </div>
+              <div className="relative animate-fade-in-up" style={{ animationDelay: '500ms' }}>
+                 <div className="absolute inset-[-4px] bg-gradient-to-r from-purple-500 via-blue-500 to-green-500 rounded-2xl blur-xl opacity-75 animate-gradient-xy"></div>
+                 <div className="relative z-10 p-1">
+                      <Image 
+                          src="https://picsum.photos/seed/hero-image/800/600"
+                          alt="AI Healthcare Platform"
+                          data-ai-hint="dashboard analytics"
+                          width={800}
+                          height={600}
+                          className="rounded-2xl shadow-2xl"
+                      />
+                 </div>
+              </div>
             </div>
           </div>
         </section>
