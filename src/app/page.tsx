@@ -106,7 +106,7 @@ export default function Home() {
                  <div className="absolute inset-[-4px] bg-gradient-to-r from-purple-500 via-blue-500 to-green-500 rounded-2xl blur-xl opacity-75 animate-gradient-xy"></div>
                  <div className="relative z-10 p-1">
                       <Image 
-                          src="/images/2.png"
+                          src="/images/1.png"
                           alt="AI Healthcare Platform"
                           data-ai-hint="dashboard analytics"
                           width={800}
@@ -128,12 +128,12 @@ export default function Home() {
                     </div>
                     <div className="animate-slide-in-up">
                         <Image 
-                            src="https://picsum.photos/seed/decision-support/600/400"
+                            src="/images/2.png"
                             alt="AI Clinical Decision Support Screenshot" 
                             data-ai-hint="medical chart analytics"
                             className="rounded-lg shadow-2xl" 
-                            width={600} 
-                            height={400} 
+                            width={550} 
+                            height={310} 
                         />
                     </div>
                 </div>
@@ -142,10 +142,10 @@ export default function Home() {
                      <h3 className="text-3xl font-bold">Unmatched Productivity</h3>
                      <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.</p>
                      <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <Image src="https://picsum.photos/seed/prod-1/600/400" alt="Productivity 1" data-ai-hint="dashboard analytics" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image src="https://picsum.photos/seed/prod-2/600/400" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image src="https://picsum.photos/seed/prod-3/600/400" alt="Productivity 3" data-ai-hint="calendar schedule" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image src="https://picsum.photos/seed/prod-4/600/400" alt="Productivity 4" data-ai-hint="data visualization" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/3.png" alt="Productivity 1" data-ai-hint="dashboard analytics" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/4.png" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/5.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
+                       
                      </div>
                 </div>
                  <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -155,12 +155,12 @@ export default function Home() {
                     </div>
                     <div className="animate-slide-in-up order-first md:order-last">
                         <Image 
-                            src="https://picsum.photos/seed/symptom-checker/600/400"
+                            src="/images/7.png"
                             alt="AI Symptom Checker Screenshot" 
                             data-ai-hint="leaf water drop"
                             className="rounded-lg shadow-2xl" 
-                            width={600} 
-                            height={400} 
+                            width={550} 
+                            height={310} 
                         />
                     </div>
                 </div>
@@ -209,7 +209,7 @@ export default function Home() {
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
                <div className="relative z-10 p-4 bg-black rounded-2xl">
                     <Image 
-                        src="https://picsum.photos/seed/dashboard-dark/1200/600"
+                       src="/images/8.png"
                         alt="Dark mode dashboard screenshot"
                         data-ai-hint="dashboard dark mode"
                         width={1200}
