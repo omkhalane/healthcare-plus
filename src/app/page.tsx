@@ -1,4 +1,6 @@
 
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -7,6 +9,8 @@ import { Icons } from '@/components/icons';
 import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useRef } from 'react';
+import Autoplay from 'embla-carousel-autoplay';
 
 const features = [
   {
@@ -65,6 +69,7 @@ const testimonials = [
 
 export default function Home() {
   const heroWords = "AI-Powered Healthcare Platform".split(" ");
+  const autoplayPlugin = useRef(Autoplay({ delay: 3000, stopOnInteraction: true }));
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -189,7 +194,7 @@ export default function Home() {
             </div>
             <div className="relative rounded-2xl shadow-2xl animate-slide-in-up">
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
-               <div className="relative z-10">
+               <div className="relative z-10 p-4">
                     <Image 
                         src="https://picsum.photos/seed/dashboard-dark/1200/600"
                         alt="Dark mode dashboard screenshot"
@@ -226,6 +231,7 @@ export default function Home() {
                     <h3 className="text-3xl font-bold">Trusted by Healthcare Professionals</h3>
                 </div>
                  <Carousel
+                    plugins={[autoplayPlugin.current]}
                     opts={{
                         align: "start",
                         loop: true,
@@ -236,7 +242,7 @@ export default function Home() {
                         {testimonials.map((testimonial, index) => (
                         <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                             <div className="p-1 h-full">
-                            <Card className="bg-background/50 flex flex-col justify-between h-full">
+                            <Card className="bg-black border-border/20 text-white flex flex-col justify-between h-full">
                                 <CardContent className="p-8 flex-grow">
                                     <p className="italic">"{testimonial.quote}"</p>
                                 </CardContent>
