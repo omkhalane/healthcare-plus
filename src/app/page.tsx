@@ -9,6 +9,7 @@ import { Icons } from '@/components/icons';
 import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Autoplay from "embla-carousel-autoplay"
 
 const features = [
   {
@@ -105,7 +106,7 @@ export default function Home() {
                  <div className="absolute inset-[-4px] bg-gradient-to-r from-purple-500 via-blue-500 to-green-500 rounded-2xl blur-xl opacity-75 animate-gradient-xy"></div>
                  <div className="relative z-10 p-1">
                       <Image 
-                          src="https://picsum.photos/seed/hero-image/800/600"
+                          src="/images/1.jpg"
                           alt="AI Healthcare Platform"
                           data-ai-hint="dashboard analytics"
                           width={800}
@@ -206,14 +207,14 @@ export default function Home() {
             </div>
             <div className="relative rounded-2xl shadow-2xl animate-slide-in-up">
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
-               <div className="relative z-10 p-4">
+               <div className="relative z-10 p-4 bg-black rounded-2xl">
                     <Image 
                         src="https://picsum.photos/seed/dashboard-dark/1200/600"
                         alt="Dark mode dashboard screenshot"
                         data-ai-hint="dashboard dark mode"
                         width={1200}
                         height={600}
-                        className="rounded-2xl"
+                        className="rounded-xl"
                     />
                </div>
             </div>
@@ -247,13 +248,19 @@ export default function Home() {
                         align: "start",
                         loop: true,
                     }}
+                    plugins={[
+                        Autoplay({
+                          delay: 3000,
+                          stopOnInteraction: false,
+                        }),
+                      ]}
                     className="w-full"
                     >
                     <CarouselContent>
                         {testimonials.map((testimonial, index) => (
                         <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                             <div className="p-1 h-full">
-                            <Card className="flex flex-col justify-between h-full">
+                            <Card className="flex flex-col justify-between h-full bg-black text-white border-primary/20">
                                 <CardContent className="p-8 flex-grow">
                                     <p className="italic">"{testimonial.quote}"</p>
                                 </CardContent>
@@ -264,7 +271,7 @@ export default function Home() {
                                     </Avatar>
                                     <div>
                                         <p className="font-semibold">{testimonial.name}</p>
-                                        <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                                        <p className="text-sm text-white/70">{testimonial.role}</p>
                                     </div>
                                 </CardHeader>
                             </Card>
