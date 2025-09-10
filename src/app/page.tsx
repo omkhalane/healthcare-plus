@@ -141,11 +141,11 @@ export default function Home() {
                 <div className="text-center">
                      <h3 className="text-3xl font-bold">Unmatched Productivity</h3>
                      <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.</p>
-                     <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <Image  src="/images/3.png" alt="Productivity 1" data-ai-hint="dashboard analytics" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/5.png" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={300} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/6.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/4.png" alt="Productivity 4" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2"/>
+                     <div className="mt-4 grid grid-cols-2 md:grid-cols-4">
+                        <Image  src="/images/3.png" alt="Productivity 1" data-ai-hint="dashboard analytics" width={600} height={400} className="rounded-tl-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/5.png" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={300} className="rounded-tr-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/6.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-bl-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/4.png" alt="Productivity 4" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-br-lg shadow-lg col-span-2"/>
                        
                      </div>
                 </div>
