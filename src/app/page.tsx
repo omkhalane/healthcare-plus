@@ -102,7 +102,7 @@ export default function Home() {
                     </Button>
                   </div>
               </div>
-              <div className="relative animate-fade-in-up" style={{ animationDelay: '500ms' }}>
+              <div className="relative animate-fade-in-up inline-block" style={{ animationDelay: '500ms' }}>
                  <div className="absolute inset-[-4px] bg-gradient-to-r from-purple-500 via-blue-500 to-green-500 rounded-2xl blur-xl opacity-75 animate-gradient-xy"></div>
                  <div className="relative z-10 p-1">
                       <Image 
@@ -176,7 +176,7 @@ export default function Home() {
                 Our platform is designed to streamline workflows and improve health outcomes for everyone involved.
               </p>
             </div>
-            <div className="relative rounded-2xl shadow-2xl animate-slide-in-up">
+            <div className="relative rounded-2xl shadow-2xl animate-slide-in-up inline-block">
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
                <div className="relative z-10 p-2 bg-black rounded-2xl">
                     <Image 
