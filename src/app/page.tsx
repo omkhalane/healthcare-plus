@@ -143,8 +143,9 @@ export default function Home() {
                      <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">Our platform streamlines workflows, reduces administrative tasks, and allows clinicians to focus on what matters most: patient care.</p>
                      <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
                         <Image  src="/images/3.png" alt="Productivity 1" data-ai-hint="dashboard analytics" width={600} height={400} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/4.png" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={300} className="rounded-lg shadow-lg col-span-2"/>
-                        <Image  src="/images/5.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/5.png" alt="Productivity 2" data-ai-hint="medical chart" width={600} height={300} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/6.png" alt="Productivity 3" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2"/>
+                        <Image  src="/images/4.png" alt="Productivity 4" data-ai-hint="calendar schedule" width={1200} height={800} className="rounded-lg shadow-lg col-span-2"/>
                        
                      </div>
                 </div>
@@ -165,36 +166,6 @@ export default function Home() {
                     </div>
                 </div>
             </div>
-        </section>
-
-        <section id="features" className="bg-muted py-20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h3 className="text-3xl font-bold">A New Standard of Care</h3>
-              <p className="text-muted-foreground mt-2">
-                Discover the features that make HealthCare+ a trusted healthcare partner.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {features.map((feature, index) => (
-                <Card 
-                  key={feature.title} 
-                  className="text-center bg-background border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl animate-slide-in-up"
-                  style={{ animationDelay: `${index * 150}ms` }}
-                >
-                  <CardHeader>
-                    <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center">
-                      {feature.icon}
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <h4 className="text-xl font-semibold mb-2">{feature.title}</h4>
-                    <p className="text-muted-foreground">{feature.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
         </section>
 
         <section id="collaboration" className="py-20 bg-background">
@@ -238,6 +209,36 @@ export default function Home() {
           </div>
         </section>
         
+        <section id="features" className="bg-muted py-20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h3 className="text-3xl font-bold">A New Standard of Care</h3>
+              <p className="text-muted-foreground mt-2">
+                Discover the features that make HealthCare+ a trusted healthcare partner.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {features.map((feature, index) => (
+                <Card 
+                  key={feature.title} 
+                  className="text-center bg-background border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl animate-slide-in-up"
+                  style={{ animationDelay: `${index * 150}ms` }}
+                >
+                  <CardHeader>
+                    <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center">
+                      {feature.icon}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <h4 className="text-xl font-semibold mb-2">{feature.title}</h4>
+                    <p className="text-muted-foreground">{feature.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="testimonials" className="py-20 bg-muted">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                  <div className="text-center mb-12">
