@@ -93,10 +93,10 @@ export default function Home() {
                   </p>
                   <div className="mt-8">
                     <Button size="lg" asChild className="relative overflow-hidden group bg-black text-white hover:bg-black/90 p-[2px]">
-                      <Link href="/dashboard">
+                      <Link href="/login">
                         <span className="absolute inset-[-1000%] animate-[running-border_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
                         <div className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-md bg-black px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-                            Get Started
+                        Get Started
                         </div>
                       </Link>
                     </Button>
@@ -178,7 +178,7 @@ export default function Home() {
             </div>
             <div className="relative rounded-2xl shadow-2xl animate-slide-in-up inline-block">
                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
-               <div className="relative z-10 p-2 bg-black rounded-2xl">
+               <div className="relative z-10 p-1 bg-black rounded-2xl">
                     <Image 
                        src="/images/8.png"
                         alt="Dark mode dashboard screenshot"
