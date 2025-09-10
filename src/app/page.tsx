@@ -132,8 +132,8 @@ export default function Home() {
                             alt="AI Clinical Decision Support Screenshot" 
                             data-ai-hint="medical chart analytics"
                             className="rounded-lg shadow-2xl" 
-                            width={600} 
-                            height={400} 
+                            width={550} 
+                            height={310} 
                         />
                     </div>
                 </div>
