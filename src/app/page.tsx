@@ -176,18 +176,20 @@ export default function Home() {
                 Our platform is designed to streamline workflows and improve health outcomes for everyone involved.
               </p>
             </div>
-            <div className="relative rounded-2xl shadow-2xl animate-slide-in-up inline-block">
-               <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
-               <div className="relative z-10 p-1 bg-black rounded-2xl">
-                    <Image 
-                       src="/images/8.png"
-                        alt="Dark mode dashboard screenshot"
-                        data-ai-hint="dashboard dark mode"
-                        width={1000}
-                        height={500}
-                        className="rounded-xl"
-                    />
-               </div>
+            <div className="flex justify-center">
+              <div className="relative rounded-2xl shadow-2xl animate-slide-in-up inline-block">
+                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-orange-500 rounded-2xl opacity-75 blur-2xl animate-pulse"></div>
+                 <div className="relative z-10 p-1 bg-black rounded-2xl">
+                      <Image 
+                         src="/images/8.png"
+                          alt="Dark mode dashboard screenshot"
+                          data-ai-hint="dashboard dark mode"
+                          width={1000}
+                          height={500}
+                          className="rounded-xl"
+                      />
+                 </div>
+              </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-center">
                 <div className="animate-slide-in-up" style={{ animationDelay: '100ms' }}>
