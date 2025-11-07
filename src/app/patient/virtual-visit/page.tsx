@@ -80,7 +80,7 @@ export default function VirtualVisitPage() {
             streamRef.current.getTracks().forEach(track => track.stop());
         }
     }
-  }, [visitState, toast]);
+  }, [visitState]);
 
   // Effect for simulating wait time fluctuation
   useEffect(() => {
