@@ -66,6 +66,8 @@ const testimonials = [
     }
 ]
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -313,7 +315,7 @@ export default function Home() {
           </div>
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 border-t border-border">
-          <p className="text-center text-sm text-muted-foreground">&copy; {new Date().getFullYear()} HealthCare+. All rights reserved.</p>
+          <p className="text-center text-sm text-muted-foreground">&copy; {CURRENT_YEAR} HealthCare+. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar } from '@/components/ui/calendar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -21,20 +21,22 @@ interface Appointment {
   date: Date;
 }
 
-const today = new Date();
-const tomorrow = new Date();
-tomorrow.setDate(today.getDate() + 1);
-const dayAfter = new Date();
-dayAfter.setDate(today.getDate() + 2);
+const getInitialAppointments = (): Appointment[] => {
+  const today = new Date();
+  const tomorrow = new Date();
+  tomorrow.setDate(today.getDate() + 1);
+  const dayAfter = new Date();
+  dayAfter.setDate(today.getDate() + 2);
 
-const initialAppointments: Appointment[] = [
-  { id: 1, time: '09:00', patient: 'Liam Johnson', type: 'New Patient Visit', doctor: 'Dr. Chen', date: today },
-  { id: 2, time: '10:30', patient: 'Olivia Smith', type: 'Follow-up', doctor: 'Dr. Chen', date: today },
-  { id: 3, time: '11:00', patient: 'Noah Williams', type: 'Virtual Visit', doctor: 'Dr. Rodriguez', date: today },
-  { id: 4, time: '13:30', patient: 'Emma Brown', type: 'Annual Physical', doctor: 'Dr. Chen', date: tomorrow },
-  { id: 5, time: '14:15', patient: 'Ava Jones', type: 'Consultation', doctor: 'Dr. Rodriguez', date: tomorrow },
-  { id: 6, time: '09:30', patient: 'James Wilson', type: 'Follow-up', doctor: 'Dr. Chen', date: dayAfter },
-];
+  return [
+    { id: 1, time: '09:00', patient: 'Liam Johnson', type: 'New Patient Visit', doctor: 'Dr. Chen', date: today },
+    { id: 2, time: '10:30', patient: 'Olivia Smith', type: 'Follow-up', doctor: 'Dr. Chen', date: today },
+    { id: 3, time: '11:00', patient: 'Noah Williams', type: 'Virtual Visit', doctor: 'Dr. Rodriguez', date: today },
+    { id: 4, time: '13:30', patient: 'Emma Brown', type: 'Annual Physical', doctor: 'Dr. Chen', date: tomorrow },
+    { id: 5, time: '14:15', patient: 'Ava Jones', type: 'Consultation', doctor: 'Dr. Rodriguez', date: tomorrow },
+    { id: 6, time: '09:30', patient: 'James Wilson', type: 'Follow-up', doctor: 'Dr. Chen', date: dayAfter },
+  ];
+};
 
 // Mock data that would typically come from your user database
 const availablePatients = ['Liam Johnson', 'Olivia Smith', 'Noah Williams', 'Emma Brown', 'Ava Jones', 'James Wilson'];
@@ -42,7 +44,7 @@ const availableDoctors = ['Dr. Chen', 'Dr. Rodriguez'];
 const appointmentTypes = ['New Patient Visit', 'Follow-up', 'Virtual Visit', 'Annual Physical', 'Consultation'];
 
 export default function SchedulePage() {
-  const [appointments, setAppointments] = useState<Appointment[]>(initialAppointments);
+  const [appointments, setAppointments] = useState<Appointment[]>(getInitialAppointments);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -82,9 +84,12 @@ export default function SchedulePage() {
       setAppointments(appointments.filter(appt => appt.id !== id));
   }
   
-  const appointmentsForSelectedDay = appointments
-    .filter(appt => selectedDate && isSameDay(appt.date, selectedDate))
-    .sort((a, b) => a.time.localeCompare(b.time));
+  const appointmentsForSelectedDay = useMemo(
+    () => appointments
+      .filter(appt => selectedDate && isSameDay(appt.date, selectedDate))
+      .sort((a, b) => a.time.localeCompare(b.time)),
+    [appointments, selectedDate]
+  );
 
   return (
     <div className="grid md:grid-cols-3 gap-8">

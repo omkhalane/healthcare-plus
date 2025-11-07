@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,7 @@ export default function DashboardPage() {
   const [tasks, setTasks] = useState(initialTasks);
   const [newTask, setNewTask] = useState('');
 
-  const handleAddTask = (e: React.FormEvent) => {
+  const handleAddTask = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     if (newTask.trim() === '') return;
     const newTaskItem = {
@@ -37,17 +37,19 @@ export default function DashboardPage() {
       due: 'Today',
       completed: false,
     };
-    setTasks([newTaskItem, ...tasks]);
+    setTasks(prevTasks => [newTaskItem, ...prevTasks]);
     setNewTask('');
-  };
+  }, [newTask]);
 
-  const toggleTask = (id: number) => {
-    setTasks(tasks.map(task => (task.id === id ? { ...task, completed: !task.completed } : task)));
-  };
+  const toggleTask = useCallback((id: number) => {
+    setTasks(prevTasks => prevTasks.map(task => (task.id === id ? { ...task, completed: !task.completed } : task)));
+  }, []);
 
-  const clearCompleted = () => {
-    setTasks(tasks.filter(task => !task.completed));
-  };
+  const clearCompleted = useCallback(() => {
+    setTasks(prevTasks => prevTasks.filter(task => !task.completed));
+  }, []);
+
+  const hasCompletedTasks = useMemo(() => tasks.some(t => t.completed), [tasks]);
 
   return (
     <div className="grid gap-6 animate-fade-in">
@@ -188,7 +190,7 @@ export default function DashboardPage() {
               )}
             </div>
           </CardContent>
-          {tasks.some(t => t.completed) && (
+          {hasCompletedTasks && (
             <>
               <Separator />
               <div className="p-4 pt-2">

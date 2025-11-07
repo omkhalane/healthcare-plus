@@ -33,4 +33,6 @@ function Badge({ className, variant, ...props }: BadgeProps) {
   )
 }
 
-export { Badge, badgeVariants }
+const MemoizedBadge = React.memo(Badge);
+
+export { MemoizedBadge as Badge, badgeVariants }
