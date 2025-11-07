@@ -48,6 +48,13 @@ const UrgencyInfo = {
     }
 }
 
+const toBase64 = (file: File): Promise<string> => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.readAsDataURL(file);
+  reader.onload = () => resolve(reader.result as string);
+  reader.onerror = error => reject(error);
+});
+
 export default function SymptomCheckerPage() {
   const [result, setResult] = useState<SymptomCheckerOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -63,23 +70,13 @@ export default function SymptomCheckerPage() {
 
   const fileRef = form.register("images");
 
-  const toBase64 = (file: File): Promise<string> => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = error => reject(error);
-  });
-
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     setResult(null);
     try {
-      let imagePromises: Promise<string>[] = [];
-      if (values.images) {
-        for (let i = 0; i < values.images.length; i++) {
-            imagePromises.push(toBase64(values.images[i]));
-        }
-      }
+      const imagePromises = values.images 
+        ? Array.from(values.images).map(file => toBase64(file))
+        : [];
       const imageStrings = await Promise.all(imagePromises);
 
       const output = await checkSymptoms({ 
