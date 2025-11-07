@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Autoplay from "embla-carousel-autoplay"
+import { useMemo } from 'react';
 
 const features = [
   {
@@ -69,6 +70,11 @@ const testimonials = [
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Home() {
+  const autoplayPlugin = useMemo(() => Autoplay({
+    delay: 3000,
+    stopOnInteraction: false,
+  }), []);
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
@@ -252,12 +258,7 @@ export default function Home() {
                         align: "start",
                         loop: true,
                     }}
-                    plugins={[
-                        Autoplay({
-                          delay: 3000,
-                          stopOnInteraction: false,
-                        }),
-                      ]}
+                    plugins={[autoplayPlugin]}
                     className="w-full"
                     >
                     <CarouselContent>
