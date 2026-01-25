@@ -14,16 +14,16 @@ healthcare-plus
 
 ## Tech Stack
 - **Frontend Framework**: Next.js 15.3.3 (React 18.3.1)
-- **Language**: TypeScript 5
-- **Styling**: Tailwind CSS 3.4.1
+- **Language**: TypeScript ^5
+- **Styling**: Tailwind CSS ^3.4.1
 - **UI Components**: Radix UI (shadcn/ui)
-- **AI/ML**: Google Genkit 1.14.1 (@genkit-ai/googleai, @genkit-ai/next)
-- **Backend**: Firebase 11.9.1
-- **Form Management**: React Hook Form 7.54.2 with Zod validation
-- **Icons**: Lucide React 0.475.0
-- **Charts**: Recharts 2.15.1
-- **Date Handling**: date-fns 3.6.0
-- **Carousel**: Embla Carousel React 8.6.0
+- **AI/ML**: Google Genkit ^1.14.1 (@genkit-ai/googleai, @genkit-ai/next)
+- **Backend**: Firebase ^11.9.1
+- **Form Management**: React Hook Form ^7.54.2 with Zod ^3.24.2 validation
+- **Icons**: Lucide React ^0.475.0
+- **Charts**: Recharts ^2.15.1
+- **Date Handling**: date-fns ^3.6.0
+- **Carousel**: Embla Carousel React ^8.6.0
 - **Build Tool**: Next.js with Turbopack
 
 ## Category
