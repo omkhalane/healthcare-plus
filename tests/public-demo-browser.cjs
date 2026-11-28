@@ -15,12 +15,13 @@ const server=http.createServer((req,res)=>{const file=files[new URL(req.url,'htt
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
   const context=await browser.newContext({permissions:['camera','microphone']});
   const patient=await context.newPage(), clinical=await context.newPage();
-  const errors=[];for(const p of [patient,clinical]){p.on('pageerror',e=>errors.push(String(e)));p.on('dialog',d=>d.accept());}
-  const open=async(p,route)=>{await p.goto(origin+'/#'+route);await p.locator('#view h1').waitFor();};
+  const errors=[];for(const p of [patient,clinical]){p.on('pageerror',e=>{errors.push(String(e));console.error('Browser error:',String(e));});p.on('dialog',d=>d.accept());}
+  const open=async(p,route)=>{await p.goto(origin+'/#'+route);await p.locator('#navigation a[aria-current=page][href="#'+route+'"]').waitFor();};
   await open(patient,'patient/records');
   await patient.locator('[name=title]').fill('Browser test sample record');
   await patient.locator('[name=notes]').fill('<script>not executable</script> Fictional test data');
   await patient.getByRole('button',{name:'Save record'}).click();
+  await patient.getByText('Sample record saved.',{exact:true}).waitFor({timeout:5000});
   await patient.getByText('Browser test sample record',{exact:true}).waitFor();
   await patient.reload();
   await patient.getByText('Browser test sample record',{exact:true}).waitFor();
