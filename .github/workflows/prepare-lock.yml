@@ -1,4 +1,4 @@
-name: Prepare patched dependency lock
+name: Prepare compatible audit updates
 on:
   push:
     branches: [main]
@@ -14,10 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Resolve patched Next.js without executing package scripts
+      - name: Resolve compatible audit updates without executing package scripts
         run: |
           cp package-lock.json /tmp/original-lock.json
-          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.29
+          npm audit fix --package-lock-only --ignore-scripts || true
           node <<'NODE'
           const before = require('/tmp/original-lock.json');
           const after = require('./package-lock.json');
