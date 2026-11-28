@@ -22,18 +22,22 @@ const initialUsers = [
 export default function UserManagementPage() {
   const [users, setUsers] = useState(initialUsers);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [error, setError] = useState('');
 
   const handleAddUser = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const newUser = {
       id: Date.now(),
-      name: formData.get('name') as string,
-      email: formData.get('email') as string,
+      name: String(formData.get('name') || '').trim(),
+      email: String(formData.get('email') || '').trim().toLowerCase(),
       role: formData.get('role') as string,
       status: 'Active',
     };
-    setUsers([...users, newUser]);
+    if (!newUser.name || newUser.name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newUser.email) || newUser.email.length > 254 || !['Patient','Doctor','Admin'].includes(newUser.role)) { setError('Enter a valid fictional name, email and role.'); return; }
+    if (users.some(user => user.email.toLowerCase() === newUser.email)) { setError('That email already exists in the demo list.'); return; }
+    setError('');
+    setUsers(previous => [...previous, newUser]);
     setIsDialogOpen(false);
   };
 
@@ -51,10 +55,10 @@ export default function UserManagementPage() {
   
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-wrap flex-row items-center justify-between gap-3">
         <div>
           <CardTitle>User Management</CardTitle>
-          <CardDescription>Manage all users in the system.</CardDescription>
+          <CardDescription>Edit fictional users in memory. This does not create real accounts.</CardDescription>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -74,11 +78,11 @@ export default function UserManagementPage() {
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="name" className="text-right">Name</Label>
-                  <Input id="name" name="name" className="col-span-3" required />
+                  <Input id="name" name="name" maxLength={100} className="col-span-3" required />
                 </div>
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="email" className="text-right">Email</Label>
-                  <Input id="email" name="email" type="email" className="col-span-3" required />
+                  <Input id="email" name="email" type="email" maxLength={254} className="col-span-3" required />
                 </div>
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="role" className="text-right">Role</Label>
@@ -94,7 +98,7 @@ export default function UserManagementPage() {
                   </Select>
                 </div>
               </div>
-              <DialogFooter>
+              <DialogFooter>{error && <p role="alert" className="text-sm text-destructive">{error}</p>}
                 <Button type="submit">Add User</Button>
               </DialogFooter>
             </form>
@@ -128,7 +132,7 @@ export default function UserManagementPage() {
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="h-8 w-8 p-0">
+                      <Button variant="ghost" className="h-8 w-8 p-0" aria-label={"Actions for " + user.name}>
                         <span className="sr-only">Open menu</span>
                         <MoreHorizontal className="h-4 w-4" />
                       </Button>
@@ -138,7 +142,7 @@ export default function UserManagementPage() {
                       <DropdownMenuItem onClick={() => toggleUserStatus(user.id)}>
                         {user.status === 'Active' ? 'Deactivate' : 'Activate'}
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive" onClick={() => deleteUser(user.id)}>Delete</DropdownMenuItem>
+                      <DropdownMenuItem className="text-destructive" onClick={() => { if (window.confirm('Remove this fictional user?')) deleteUser(user.id); }}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>

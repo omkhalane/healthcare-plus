@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar } from '@/components/ui/calendar';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
@@ -47,6 +47,7 @@ export default function SchedulePage() {
   const [appointments, setAppointments] = useState<Appointment[]>(getInitialAppointments);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [error, setError] = useState('');
 
   const formatTime = (time: string) => {
     const [hours, minutes] = time.split(':');
@@ -59,6 +60,7 @@ export default function SchedulePage() {
   const handleAddAppointment = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedDate) return;
+    setError('');
 
     const formData = new FormData(event.currentTarget);
     const newAppointment: Appointment = {
@@ -69,6 +71,11 @@ export default function SchedulePage() {
       doctor: formData.get('doctor') as string,
       date: selectedDate,
     };
+    const validTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(newAppointment.time);
+    if (!validTime || !availablePatients.includes(newAppointment.patient) || !availableDoctors.includes(newAppointment.doctor) || !appointmentTypes.includes(newAppointment.type)) { setError('Choose a valid patient, doctor, type and time.'); return; }
+    const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+    if (minutes(newAppointment.time) + 60 > 1440) { setError('The 60-minute appointment must finish on the same day.'); return; }
+    if (appointments.some(a => isSameDay(a.date, newAppointment.date) && (a.doctor === newAppointment.doctor || a.patient === newAppointment.patient) && Math.abs(minutes(a.time) - minutes(newAppointment.time)) < 60)) { setError('This time overlaps another appointment for the patient or doctor.'); return; }
     // Sort appointments by time
     const updatedAppointments = [...appointments, newAppointment].sort((a, b) => {
         if (a.date.getTime() !== b.date.getTime()) {
@@ -95,7 +102,7 @@ export default function SchedulePage() {
     <div className="grid md:grid-cols-3 gap-8">
       <div className="md:col-span-2">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader className="flex flex-wrap flex-row items-center justify-between gap-3">
             <CardTitle>
                 Schedule for {selectedDate ? format(selectedDate, 'MMMM d, yyyy') : 'a selected date'}
             </CardTitle>
@@ -148,6 +155,7 @@ export default function SchedulePage() {
                         </div>
                     </div>
                     <DialogFooter>
+                        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
                         <Button type="submit">Add Appointment</Button>
                     </DialogFooter>
                 </form>
@@ -173,14 +181,14 @@ export default function SchedulePage() {
                         </div>
                         <div className="flex items-center gap-2">
                            <Avatar className="h-8 w-8">
-                            <AvatarImage data-ai-hint="person portrait" src={`https://picsum.photos/seed/${appt.patient}/32/32`} />
+
                             <AvatarFallback>{appt.patient.charAt(0)}</AvatarFallback>
                            </Avatar>
                            <Button 
                              variant="ghost" 
                              size="icon" 
-                             className="h-8 w-8 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity"
-                             onClick={() => handleDeleteAppointment(appt.id)}
+                             className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                             aria-label={'Delete appointment for ' + appt.patient} onClick={() => { if (window.confirm('Remove this demo appointment?')) handleDeleteAppointment(appt.id); }}
                             >
                                 <Trash2 className="h-4 w-4" />
                            </Button>

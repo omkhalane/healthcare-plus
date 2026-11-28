@@ -15,7 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
 const formSchema = z.object({
-  transcript: z.string().min(50, 'Please provide a more detailed transcript.'),
+  transcript: z.string().trim().min(50, 'Please provide a more detailed transcript.').max(12000),
 });
 
 const defaultTranscript = `Patient: "Hi Dr. Smith. I've been having this really bad headache for the last two days. It's mostly on the right side of my head."
@@ -44,11 +44,11 @@ export default function AiAssistedNotesPage() {
       const output = await generateClinicalNote(values);
       setResult(output);
     } catch (error) {
-      console.error('AI error:', error);
+      // Do not log clinical text or provider errors in the browser.
       toast({
         variant: 'destructive',
         title: 'An error occurred',
-        description: 'Failed to generate clinical notes. Please try again.',
+        description: 'Failed to generate clinical notes. Please check whether demo AI is configured and try again.',
       });
     } finally {
       setIsLoading(false);
@@ -64,6 +64,7 @@ export default function AiAssistedNotesPage() {
         </CardHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
+            <div className="mx-6 mb-4 space-y-3 rounded-lg border bg-secondary p-3 text-sm"><p>Experimental AI, disabled unless configured. Use fictional data only. Text is sent to the configured AI provider; outputs require independent clinician review.</p><label className="flex items-start gap-2"><input type="checkbox" required className="mt-1" /> I will submit fictional information only.</label></div>
             <CardContent>
               <FormField
                 control={form.control}

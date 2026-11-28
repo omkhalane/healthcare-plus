@@ -1,83 +1,23 @@
-
 'use client';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+
+import { usePathname } from 'next/navigation';
+import { LogOut } from 'lucide-react';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { usePathname, useRouter } from 'next/navigation';
-import { Home, LogOut, Settings } from 'lucide-react';
-import Link from 'next/link';
-import { useUserRole } from '@/context/UserRoleContext';
+import { logout } from '@/app/login/actions';
+import type { Role } from '@/lib/session-token';
 
-const pathToTitle: { [key: string]: string } = {
-  '/dashboard': 'Dashboard',
-  '/dashboard/virtual-visit': 'Virtual Visit',
-  '/patient': 'Patient Portal',
-  '/patient/symptom-checker': 'Symptom Checker',
-  '/patient/virtual-visit': 'Virtual Visit',
-  '/dashboard/notes': 'AI-Assisted Notes',
-  '/dashboard/decision-support': 'Clinical Decision Support',
-  '/dashboard/schedule': 'Scheduling',
-  '/dashboard/user-management': 'User Management',
-  '/patient/medical-records': 'Medical Records',
+const titles: Record<string, string> = {
+  '/dashboard': 'Overview', '/dashboard/virtual-visit': 'Device preview', '/patient': 'Patient overview',
+  '/patient/symptom-checker': 'Symptom education', '/patient/virtual-visit': 'Device preview',
+  '/dashboard/notes': 'AI note drafting', '/dashboard/decision-support': 'Decision support',
+  '/dashboard/schedule': 'Scheduling', '/dashboard/user-management': 'Demo users', '/patient/medical-records': 'Medical records',
 };
 
-export function Header() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const { userRole, setUserRole } = useUserRole();
-
-  const title = pathToTitle[pathname] || 'HealthCare+';
-
-  const handleLogout = () => {
-    setUserRole(null);
-    router.push('/login');
-  };
-
-  const dashboardPath = userRole === 'patient' ? '/patient' : '/dashboard';
-
-  return (
-    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b bg-card px-4 md:px-6">
-      <div className="flex items-center gap-4">
-        <SidebarTrigger className="md:hidden" />
-        <h1 className="text-lg font-semibold">{title}</h1>
-      </div>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-9 w-9 rounded-full">
-            <Avatar className="h-9 w-9">
-              <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Avatar" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56" align="end">
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <Link href={dashboardPath} passHref>
-            <DropdownMenuItem>
-              <Home className="mr-2 h-4 w-4" />
-              <span>Dashboard</span>
-            </DropdownMenuItem>
-          </Link>
-          <DropdownMenuItem>
-            <Settings className="mr-2 h-4 w-4" />
-            <span>Settings</span>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={handleLogout}>
-            <LogOut className="mr-2 h-4 w-4" />
-            <span>Log out</span>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </header>
-  );
+export function Header({ role }: { role: Role }) {
+  const title = titles[usePathname()] || 'HealthCare+';
+  return <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-3 border-b bg-card px-4 md:px-6">
+    <div className="flex min-w-0 items-center gap-3"><SidebarTrigger /><div className="min-w-0"><p className="hidden text-xs text-muted-foreground sm:block">{role === 'patient' ? 'Patient workspace' : 'Clinical workspace'}</p><p className="truncate font-semibold">{title}</p></div></div>
+    <form action={logout}><Button type="submit" variant="outline" size="sm" className="gap-2"><LogOut className="h-4 w-4" /> Sign out</Button></form>
+  </header>;
 }

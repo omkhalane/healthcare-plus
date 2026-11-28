@@ -1,37 +1,12 @@
-
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
-import { cn } from '@/lib/utils';
-import { Toaster } from "@/components/ui/toaster"
-import { UserRoleProvider } from '@/context/UserRoleContext';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'HealthCare+ - Your AI-Powered Healthcare Partner',
-  description: 'An intelligent healthcare platform for patients, clinicians, and care teams.',
+  title: { default: 'HealthCare+ | Healthcare workflow demo', template: '%s | HealthCare+' },
+  description: 'An educational healthcare interface prototype with separate patient and clinical-team workspaces.',
 };
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-});
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={cn("min-h-screen bg-background font-body antialiased", inter.variable)}>
-        <UserRoleProvider>
-          <div className="relative flex min-h-screen flex-col">
-            {children}
-          </div>
-        </UserRoleProvider>
-        <Toaster />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body className="min-h-screen bg-background font-body antialiased">{children}<Toaster /></body></html>;
 }

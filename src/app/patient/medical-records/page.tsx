@@ -1,45 +1,6 @@
-'use client';
-
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Info } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { FileText } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function MedicalRecordsPage() {
-  // This is a placeholder for fetching real medical records.
-  const medicalRecords: any[] = [];
-
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Medical Records</h1>
-        <p className="text-muted-foreground">View your medical history, test results, and reports.</p>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Your Documents</CardTitle>
-          <CardDescription>
-            All your uploaded reports and clinical summaries will appear here.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {medicalRecords.length === 0 ? (
-            <div className="text-center py-12">
-               <Alert>
-                <Info className="h-4 w-4" />
-                <AlertTitle>No Medical Records Found</AlertTitle>
-                <AlertDescription>
-                  You do not have any medical records with us yet. Your records will appear here once they are available.
-                </AlertDescription>
-              </Alert>
-            </div>
-          ) : (
-            <div>
-              {/* Placeholder for future record list */}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
+  return <section className="space-y-6"><div><h1 className="text-3xl font-semibold tracking-tight">Medical records</h1><p className="mt-2 text-muted-foreground">No medical-record service is connected to this demo.</p></div><Card><CardHeader><CardTitle>Documents</CardTitle></CardHeader><CardContent className="flex flex-col items-center gap-3 py-16 text-center"><div className="rounded-full bg-secondary p-4"><FileText className="h-7 w-7 text-primary"/></div><h2 className="font-semibold">Records are unavailable</h2><p className="max-w-md text-sm text-muted-foreground">This project does not retrieve, store or upload real medical records. Do not enter or upload confidential patient information.</p></CardContent></Card></section>;
 }

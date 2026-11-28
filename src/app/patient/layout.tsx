@@ -1,25 +1,9 @@
-import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
-import { SidebarNav } from '@/components/sidebar-nav';
-import { Header } from '@/components/header';
+import { WorkspaceShell } from '@/components/workspace-shell';
+import { requirePageRole } from '@/lib/session';
 
-export default function PatientLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarNav />
-      </Sidebar>
-      <SidebarInset>
-        <div className="flex flex-col h-full">
-            <Header />
-            <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-              {children}
-            </main>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
-  );
+export const dynamic = 'force-dynamic';
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  await requirePageRole('patient');
+  return <WorkspaceShell role="patient">{children}</WorkspaceShell>;
 }

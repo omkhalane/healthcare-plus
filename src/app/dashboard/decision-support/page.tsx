@@ -16,10 +16,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 
 const formSchema = z.object({
-  medications: z.string().min(1, 'Please enter at least one medication.'),
-  conditions: z.string().min(1, 'Please enter at least one condition.'),
-  labResults: z.string().optional(),
-  patientAge: z.coerce.number().min(0).max(120),
+  medications: z.string().trim().min(1, 'Please enter at least one medication.').max(2000),
+  conditions: z.string().trim().min(1, 'Please enter at least one condition.').max(2000),
+  labResults: z.string().max(2000).optional(),
+  patientAge: z.coerce.number().int().min(0).max(120),
   patientGender: z.enum(['male', 'female', 'other']),
 });
 
@@ -45,18 +45,18 @@ export default function ClinicalDecisionSupportPage() {
     try {
       const input = {
         ...values,
-        medications: values.medications.split(',').map(s => s.trim()),
-        conditions: values.conditions.split(',').map(s => s.trim()),
-        labResults: values.labResults?.split(',').map(s => s.trim()) || [],
+        medications: values.medications.split(',').map(s => s.trim()).filter(Boolean),
+        conditions: values.conditions.split(',').map(s => s.trim()).filter(Boolean),
+        labResults: values.labResults?.split(',').map(s => s.trim()).filter(Boolean) || [],
       }
       const output = await clinicalDecisionSupportAlerts(input);
       setResult(output);
     } catch (error) {
-      console.error('AI error:', error);
+      // Do not log clinical text or provider errors in the browser.
       toast({
         variant: 'destructive',
         title: 'An error occurred',
-        description: 'Failed to get clinical decision support alerts. Please try again.',
+        description: 'Failed to get clinical decision support alerts. Please check whether demo AI is configured and try again.',
       });
     } finally {
       setIsLoading(false);
@@ -72,6 +72,7 @@ export default function ClinicalDecisionSupportPage() {
         </CardHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
+            <div className="mx-6 mb-4 space-y-3 rounded-lg border bg-secondary p-3 text-sm"><p>Experimental AI, disabled unless configured. Use fictional data only. Text is sent to the configured AI provider; outputs require independent clinician review.</p><label className="flex items-start gap-2"><input type="checkbox" required className="mt-1" /> I will submit fictional information only.</label></div>
             <CardContent className="space-y-4">
               <FormField
                 control={form.control}

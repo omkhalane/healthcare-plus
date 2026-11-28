@@ -1,7 +1,7 @@
 'use client';
 import { useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -30,10 +30,10 @@ export default function DashboardPage() {
 
   const handleAddTask = useCallback((e: React.FormEvent) => {
     e.preventDefault();
-    if (newTask.trim() === '') return;
+    if (!newTask.trim() || newTask.trim().length > 160) return;
     const newTaskItem = {
       id: Date.now(),
-      description: newTask,
+      description: newTask.trim(),
       due: 'Today',
       completed: false,
     };
@@ -52,9 +52,9 @@ export default function DashboardPage() {
   const hasCompletedTasks = useMemo(() => tasks.some(t => t.completed), [tasks]);
 
   return (
-    <div className="grid gap-6 animate-fade-in">
+    <div className="grid gap-6"><div><h1 className="text-3xl font-semibold tracking-tight">Clinical overview</h1><p className="mt-2 text-muted-foreground">Sample activity and temporary tasks.</p></div>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="animate-slide-in-up bg-gradient-to-br from-blue-100 to-purple-100 hover:shadow-2xl transition-shadow duration-300">
+        <Card className="animate-slide-in-up bg-gradient-to-br from-secondary to-background hover:shadow-2xl transition-shadow duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground/80">Appointments Today</CardTitle>
             <Calendar className="h-4 w-4 text-primary" />
@@ -102,7 +102,7 @@ export default function DashboardPage() {
               <CardTitle>Recent Patients</CardTitle>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
-              <a href="#">
+              <a href="/dashboard/user-management">
                 View All
                 <ArrowUpRight className="h-4 w-4" />
               </a>
@@ -123,7 +123,7 @@ export default function DashboardPage() {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Avatar>
-                           <AvatarImage data-ai-hint="person portrait" src={`https://picsum.photos/seed/${patient.name}/40/40`} />
+
                            <AvatarFallback>{patient.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div>
@@ -151,12 +151,12 @@ export default function DashboardPage() {
           <CardContent className="space-y-4">
             <form onSubmit={handleAddTask} className="flex items-center gap-2">
               <Input
-                placeholder="Add a new task..."
+                placeholder="Add a new task..." maxLength={160} aria-label="New demo task"
                 value={newTask}
                 onChange={e => setNewTask(e.target.value)}
                 className="focus-visible:ring-primary focus-visible:animate-glow"
               />
-              <Button type="submit" size="icon" className="bg-gradient-to-r from-primary to-accent text-white transform hover:scale-105 transition-transform">
+              <Button type="submit" size="icon" aria-label="Add task" className="bg-gradient-to-r from-primary to-accent text-white transform hover:scale-105 transition-transform">
                 <Plus className="h-4 w-4" />
               </Button>
             </form>

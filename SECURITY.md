@@ -1,0 +1,20 @@
+# Security policy
+
+HealthCare+ is a fictional-data demonstration. Never use it for real health records or medical decision-making.
+
+## Safeguards
+
+- Separate workspace codes and a server-signed, expiring HTTP-only session; production cookies are secure and same-site strict.
+- Server-side role checks for workspace layouts and each public AI server action. AI is disabled by default; input size and request frequency are limited.
+- Security headers, same-origin resource restrictions, no remote avatars or simulated remote medical calls.
+- No real patient storage, upload, or account provisioning.
+
+## Known limitations
+
+- Shared codes are not individual accounts, MFA, clinician identity verification or robust authorization for patient-specific data. Session tokens are stateless, so a stolen valid token remains usable until expiration; rotate the signing secret to invalidate all sessions. Rate limiting is per-process and can be bypassed across instances or exhausted to deny access.
+- AI output is unvalidated and may be wrong; no actual clinical recommendations should be followed. Provider data handling must be reviewed before any real-data integration.
+- CSP permits inline scripts/styles for framework compatibility; a nonce-based policy is a future improvement.
+- Existing dependency versions and lockfile need remediation and a clean audit before any public deployment. Build, browser and penetration testing must be performed in a network-enabled environment.
+- Production use requires individual identity, authorization and access logs, encrypted storage, appropriate data processing agreements, privacy review, retention/deletion, disaster recovery, abuse protection, revocation, clinical validation and independent security review.
+
+Report vulnerabilities privately to the repository owner; do not publish credentials, personal information or exploit details in public issues.

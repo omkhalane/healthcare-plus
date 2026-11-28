@@ -1,140 +1,34 @@
-
 'use client';
+
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import {
-  SidebarContent,
-  SidebarHeader,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarFooter,
-} from '@/components/ui/sidebar';
-import {
-  Calendar,
-  LayoutDashboard,
-  LogOut,
-  Settings,
-  Stethoscope,
-  User,
-  Video,
-  FileText,
-  Users,
-  Wand2,
-  ShieldAlert,
-} from 'lucide-react';
-import { Icons } from '@/components/icons';
-import { Button } from './ui/button';
-import React from 'react';
-import { useUserRole } from '@/context/UserRoleContext';
+import { usePathname } from 'next/navigation';
+import { Activity, CalendarDays, ClipboardList, FileText, LayoutDashboard, ShieldAlert, Stethoscope, Users, Video } from 'lucide-react';
+import { SidebarContent, SidebarHeader, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, useSidebar } from '@/components/ui/sidebar';
+import type { Role } from '@/lib/session-token';
 
-export function SidebarNav() {
+const patientLinks = [
+  { href: '/patient', label: 'Overview', icon: LayoutDashboard },
+  { href: '/patient/symptom-checker', label: 'Symptom education', icon: Stethoscope },
+  { href: '/patient/virtual-visit', label: 'Device preview', icon: Video },
+  { href: '/patient/medical-records', label: 'Medical records', icon: FileText },
+];
+const adminLinks = [
+  { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { href: '/dashboard/notes', label: 'AI note drafting', icon: ClipboardList },
+  { href: '/dashboard/decision-support', label: 'Decision support', icon: ShieldAlert },
+  { href: '/dashboard/schedule', label: 'Scheduling', icon: CalendarDays },
+  { href: '/dashboard/virtual-visit', label: 'Device preview', icon: Video },
+  { href: '/dashboard/user-management', label: 'Demo users', icon: Users },
+];
+
+export function SidebarNav({ role }: { role: Role }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const { userRole, setUserRole, loading } = useUserRole();
-
-  const patientLinks = [
-    { href: '/patient', label: 'My Dashboard', icon: LayoutDashboard },
-    { href: '/patient/symptom-checker', label: 'Symptom Checker', icon: Stethoscope },
-    { href: '/patient/virtual-visit', label: 'Virtual Visit', icon: Video },
-    { href: '/patient/medical-records', label: 'Medical Records', icon: FileText },
-  ];
-
-  const adminLinks = [
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/dashboard/notes', label: 'AI Notes', icon: Wand2 },
-    { href: '/dashboard/decision-support', label: 'Decision Support', icon: ShieldAlert },
-    { href: '/dashboard/schedule', label: 'Scheduling', icon: Calendar },
-    { href: '/dashboard/virtual-visit', label: 'Virtual Visit', icon: Video },
-    { href: '/dashboard/user-management', label: 'User Management', icon: Users },
-  ];
-
-  const isActive = (href: string) => pathname === href;
-
-  const handleLogout = () => {
-    setUserRole(null);
-    router.push('/login');
-  };
-
-  const renderLinks = (links: any[]) => {
-    return links.map((link) => (
-      <SidebarMenuItem key={link.href}>
-        <Link href={link.href} passHref>
-          <SidebarMenuButton isActive={isActive(link.href)} asChild>
-            <span>
-              <link.icon />
-              <span>{link.label}</span>
-            </span>
-          </SidebarMenuButton>
-        </Link>
-      </SidebarMenuItem>
-    ));
-  };
-  
-  const isDashboardOrPatientPage = pathname.startsWith('/dashboard') || pathname.startsWith('/patient');
-
-  if (loading || !isDashboardOrPatientPage) {
-    if (isDashboardOrPatientPage) {
-        // Render a skeleton or nothing to prevent layout shift while loading
-        return (
-             <>
-              <SidebarHeader>
-                <div className="flex items-center gap-2">
-                  <Icons.logo className="h-8 w-8 text-primary" />
-                  <span className="text-xl font-semibold text-primary">HealthCare+</span>
-                </div>
-              </SidebarHeader>
-              <SidebarContent />
-              <SidebarFooter>
-                <Button variant="ghost" className="w-full justify-start gap-2">
-                  <LogOut />
-                  <span>Logout</span>
-                </Button>
-              </SidebarFooter>
-            </>
-        )
-    }
-    return null;
-  }
-
-
-  return (
-    <>
-      <SidebarHeader>
-        <div className="flex items-center gap-2">
-          <Icons.logo className="h-8 w-8 text-primary" />
-          <span className="text-xl font-semibold text-primary">HealthCare+</span>
-        </div>
-      </SidebarHeader>
-      <SidebarContent>
-        {userRole === 'patient' && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="flex items-center">
-              <User className="mr-2" />
-              Patient
-            </SidebarGroupLabel>
-            <SidebarMenu>{renderLinks(patientLinks)}</SidebarMenu>
-          </SidebarGroup>
-        )}
-
-        {userRole === 'admin' && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="flex items-center">
-              <Settings className="mr-2" />
-              Admin
-            </SidebarGroupLabel>
-            <SidebarMenu>{renderLinks(adminLinks)}</SidebarMenu>
-          </SidebarGroup>
-        )}
-      </SidebarContent>
-      <SidebarFooter>
-        <Button variant="ghost" className="w-full justify-start gap-2" onClick={handleLogout}>
-          <LogOut />
-          <span>Logout</span>
-        </Button>
-      </SidebarFooter>
-    </>
-  );
+  const { isMobile, setOpenMobile } = useSidebar();
+  return <>
+    <SidebarHeader className="p-4"><Link href="/" className="flex items-center gap-2 font-semibold text-lg"><span className="rounded-lg bg-primary p-2 text-primary-foreground"><Activity className="h-5 w-5" /></span> HealthCare+</Link></SidebarHeader>
+    <SidebarContent><SidebarGroup><SidebarGroupLabel>{role === 'patient' ? 'Patient workspace' : 'Clinical workspace'}</SidebarGroupLabel><SidebarMenu>
+      {(role === 'patient' ? patientLinks : adminLinks).map(({href,label,icon:Icon}) => <SidebarMenuItem key={href}><SidebarMenuButton asChild isActive={pathname === href}><Link href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => { if (isMobile) setOpenMobile(false); }}><Icon /><span>{label}</span></Link></SidebarMenuButton></SidebarMenuItem>)}
+    </SidebarMenu></SidebarGroup></SidebarContent>
+    <SidebarFooter className="p-4 text-xs leading-relaxed text-muted-foreground">Educational demo<br/><a className="underline underline-offset-4" href="https://github.com/omkhalane/healthcare-plus">Source on GitHub</a></SidebarFooter>
+  </>;
 }

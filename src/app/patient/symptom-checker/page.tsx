@@ -1,230 +1,26 @@
 'use client';
+
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import { checkSymptoms, SymptomCheckerOutput } from '@/ai/flows/ai-symptom-checker';
-
+import { checkSymptoms, type SymptomCheckerOutput } from '@/ai/flows/ai-symptom-checker';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
-import { Input } from '@/components/ui/input';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader2, Stethoscope, AlertTriangle, ListChecks, HeartPulse, ShieldAlert, Upload, Info } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
-import { Badge } from '@/components/ui/badge';
-
-const formSchema = z.object({
-  symptoms: z.string().min(10, 'Please describe your symptoms in at least 10 characters.'),
-  vitals: z.string().optional(),
-  images: z.custom<FileList>().optional(),
-});
-
-const UrgencyInfo = {
-    emergency: {
-        title: "Emergency",
-        description: "Please seek immediate medical attention. Go to the nearest emergency room or call 911.",
-        icon: <AlertTriangle className="h-8 w-8 text-destructive" />,
-        badgeVariant: "destructive" as "destructive",
-    },
-    'see PCP': {
-        title: "See Primary Care Provider",
-        description: "It is recommended to schedule an appointment with your primary care provider soon.",
-        icon: <Stethoscope className="h-8 w-8 text-primary" />,
-        badgeVariant: "default" as "default",
-    },
-    televisit: {
-        title: "Tele-visit Recommended",
-        description: "A virtual consultation with a healthcare provider may be appropriate for your symptoms.",
-        icon: <HeartPulse className="h-8 w-8 text-primary" />,
-        badgeVariant: "secondary" as "secondary",
-    },
-    'self-care': {
-        title: "Self-Care",
-        description: "Your symptoms may be manageable at home. Monitor your condition and consult a doctor if it worsens.",
-        icon: <ShieldAlert className="h-8 w-8 text-accent-foreground" />,
-        badgeVariant: "outline" as "outline",
-    }
-}
-
-const toBase64 = (file: File): Promise<string> => new Promise((resolve, reject) => {
-  const reader = new FileReader();
-  reader.readAsDataURL(file);
-  reader.onload = () => resolve(reader.result as string);
-  reader.onerror = error => reject(error);
-});
 
 export default function SymptomCheckerPage() {
+  const [symptoms, setSymptoms] = useState('');
   const [result, setResult] = useState<SymptomCheckerOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      symptoms: '',
-      vitals: '',
-    },
-  });
-
-  const fileRef = form.register("images");
-
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsLoading(true);
-    setResult(null);
-    try {
-      const imagePromises = values.images 
-        ? Array.from(values.images).map(file => toBase64(file))
-        : [];
-      const imageStrings = await Promise.all(imagePromises);
-
-      const output = await checkSymptoms({ 
-        symptoms: values.symptoms,
-        vitals: values.vitals,
-        images: imageStrings,
-      });
-      setResult(output);
-    } catch (error) {
-      console.error('AI error:', error);
-      toast({
-        variant: 'destructive',
-        title: 'An error occurred',
-        description: 'The AI symptom checker is currently unavailable. Please try again later.',
-      });
-    } finally {
-      setIsLoading(false);
-    }
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if (busy) return;
+    setBusy(true); setResult(null); setError('');
+    try { setResult(await checkSymptoms({ symptoms: symptoms.trim() })); }
+    catch { setError('The optional AI demo is unavailable. Do not rely on this tool for health decisions.'); }
+    finally { setBusy(false); }
   }
-
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-      <Card>
-        <CardHeader>
-          <CardTitle>AI-Powered Symptom Checker</CardTitle>
-          <CardDescription>Describe your symptoms to get an initial assessment and guidance on next steps. This tool does not provide medical advice.</CardDescription>
-        </CardHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="symptoms"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>How are you feeling today?</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="e.g., I have a sharp pain in my chest, and I'm feeling short of breath..."
-                        className="min-h-[150px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="vitals"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Vitals (Optional)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Temperature: 100.4°F, BP: 120/80 mmHg" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="images"
-                render={({ field }) => (
-                   <FormItem>
-                    <FormLabel>Upload Images (Optional)</FormLabel>
-                    <FormDescription>You can upload images of affected areas (e.g., rashes, swelling).</FormDescription>
-                    <FormControl>
-                        <div className="relative">
-                            <Upload className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                            <Input type="file" multiple className="pl-10" {...fileRef} />
-                        </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-            <CardFooter>
-              <Button type="submit" disabled={isLoading} className="w-full">
-                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Stethoscope className="mr-2 h-4 w-4" />}
-                Check Symptoms
-              </Button>
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
-
-      <div className="space-y-6">
-        <h2 className="text-xl font-semibold">Assessment Results</h2>
-        {isLoading && (
-            <Card>
-              <CardContent className="p-6 flex flex-col items-center justify-center min-h-[300px]">
-                <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-                <p className="text-muted-foreground">Analyzing your symptoms...</p>
-              </CardContent>
-            </Card>
-        )}
-        {result && (
-            <div className="space-y-4">
-                 <Alert>
-                  <Info className="h-4 w-4" />
-                  <AlertTitle>Disclaimer</AlertTitle>
-                  <AlertDescription>
-                    This is an AI-generated assessment and not a medical diagnosis. Please consult with a qualified healthcare professional for any health concerns.
-                  </AlertDescription>
-                </Alert>
-                <Card>
-                    <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-                        {UrgencyInfo[result.urgencyScore].icon}
-                        <div>
-                            <CardTitle>
-                                <Badge variant={UrgencyInfo[result.urgencyScore].badgeVariant} className="text-sm">
-                                    {UrgencyInfo[result.urgencyScore].title}
-                                </Badge>
-                            </CardTitle>
-                            <CardDescription className="pt-2">{UrgencyInfo[result.urgencyScore].description}</CardDescription>
-                        </div>
-                    </CardHeader>
-                </Card>
-                {result.redFlagAlerts && (
-                    <Alert variant="destructive">
-                        <AlertTriangle className="h-4 w-4" />
-                        <AlertTitle>Red Flag Alerts</AlertTitle>
-                        <AlertDescription>{result.redFlagAlerts}</AlertDescription>
-                    </Alert>
-                )}
-                 <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center"><ListChecks className="mr-2"/>Suggested Next Steps</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p>{result.suggestedNextSteps}</p>
-                    </CardContent>
-                    <CardFooter>
-                        <p className="text-xs text-muted-foreground">AI Confidence: {Math.round(result.confidence * 100)}%</p>
-                    </CardFooter>
-                </Card>
-            </div>
-        )}
-        {!isLoading && !result && (
-          <Card>
-            <CardContent className="p-6 text-center text-muted-foreground min-h-[300px] flex items-center justify-center">
-              <p>Your assessment results will appear here.</p>
-            </CardContent>
-          </Card>
-        )}
-      </div>
-    </div>
-  );
+  return <div className="space-y-6"><div><h1 className="text-3xl font-semibold tracking-tight">Symptom education</h1><p className="mt-2 text-muted-foreground">An experimental illustration of how symptom-related text can be organized for discussion with a healthcare professional.</p></div>
+    <div role="note" className="rounded-lg border border-destructive/30 bg-card p-4 text-sm"><strong>Not for diagnosis or triage.</strong> If you may have a medical emergency, contact your local emergency services immediately. Do not wait for an AI response.</div>
+    <div className="grid gap-6 lg:grid-cols-2"><Card><CardHeader><CardTitle>Fictional example</CardTitle></CardHeader><CardContent><form onSubmit={submit} className="space-y-4"><label htmlFor="symptoms" className="text-sm font-medium">Example symptoms</label><Textarea id="symptoms" value={symptoms} onChange={e=>setSymptoms(e.target.value)} required minLength={10} maxLength={2000} className="min-h-40" placeholder="Enter a fictional example, without identifying details."/><label className="flex items-start gap-2 text-sm text-muted-foreground"><input type="checkbox" required className="mt-1"/>I understand that fictional text is sent to the configured AI provider and that the output is not medical advice.</label><Button type="submit" disabled={busy || symptoms.trim().length < 10}>{busy ? 'Generating…' : 'Generate example'}</Button>{error && <p role="alert" className="text-sm text-destructive">{error}</p>}</form></CardContent></Card>
+    <Card><CardHeader><CardTitle>Educational output</CardTitle></CardHeader><CardContent aria-live="polite" className="space-y-4 text-sm leading-relaxed">{result ? <><p className="font-medium">Topics to discuss with a qualified clinician</p><p className="whitespace-pre-wrap">{result.suggestedNextSteps}</p>{result.redFlagAlerts && <p className="whitespace-pre-wrap">{result.redFlagAlerts}</p>}<p className="text-muted-foreground">AI-generated, not clinically validated. No urgency score or confidence estimate is displayed.</p></> : <p className="text-muted-foreground">{busy ? 'Generating fictional example…' : 'No output yet.'}</p>}</CardContent></Card></div>
+  </div>;
 }

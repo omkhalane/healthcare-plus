@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { AlertCircle, Bell, Calendar, Pill, Stethoscope } from "lucide-react";
 import Link from "next/link";
@@ -11,13 +11,13 @@ const upcomingAppointments = [
   {
     doctor: "Dr. Isabella Rodriguez",
     specialty: "Cardiologist",
-    date: "Tomorrow, 10:30 AM",
+    date: "Example time, 10:30 AM",
     type: "Virtual Visit",
   },
   {
     doctor: "Dr. James Chen",
     specialty: "Primary Care Physician",
-    date: "June 28, 2024, 2:00 PM",
+    date: "Example date, 2:00 PM",
     type: "In-Person",
   },
 ];
@@ -32,8 +32,8 @@ export default function PatientPortalPage() {
   return (
     <div className="grid gap-8 animate-fade-in">
       <div>
-        <h1 className="text-3xl font-bold">Welcome back, Alexandra!</h1>
-        <p className="text-muted-foreground">Here's a summary of your health dashboard.</p>
+        <h1 className="text-3xl font-bold">Patient overview</h1>
+        <p className="text-muted-foreground">Explore a fictional patient dashboard.</p>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -43,7 +43,7 @@ export default function PatientPortalPage() {
             <CardDescription className="text-primary-foreground/80">with Dr. Isabella Rodriguez</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">Tomorrow at 10:30 AM</div>
+            <div className="text-2xl font-bold">Example: 10:30 AM</div>
             <p className="text-sm">Virtual Consultation</p>
           </CardContent>
         </Card>
@@ -61,7 +61,7 @@ export default function PatientPortalPage() {
             <Button variant="outline" className="h-20 flex-col gap-1" asChild>
               <Link href="/patient/virtual-visit">
                 <Calendar className="h-6 w-6" />
-                <span>New Appointment</span>
+                <span>Device preview</span>
               </Link>
             </Button>
           </CardContent>
@@ -98,7 +98,7 @@ export default function PatientPortalPage() {
                   <div key={index} className="flex items-center justify-between p-4 rounded-lg border">
                     <div className="flex items-center gap-4">
                       <Avatar>
-                        <AvatarImage data-ai-hint="doctor portrait" src={`https://picsum.photos/seed/${appt.doctor}/40/40`} />
+
                         <AvatarFallback>{appt.doctor.charAt(4)}</AvatarFallback>
                       </Avatar>
                       <div>
@@ -145,7 +145,7 @@ export default function PatientPortalPage() {
                 <CardContent className="space-y-4">
                      <div className="flex items-center gap-4">
                         <Avatar>
-                           <AvatarImage data-ai-hint="doctor portrait" src="https://picsum.photos/seed/chen/40/40" />
+
                            <AvatarFallback>JC</AvatarFallback>
                         </Avatar>
                         <div>
@@ -155,7 +155,7 @@ export default function PatientPortalPage() {
                      </div>
                       <div className="flex items-center gap-4">
                         <Avatar>
-                           <AvatarImage data-ai-hint="doctor portrait" src="https://picsum.photos/seed/rodriguez/40/40" />
+
                            <AvatarFallback>IR</AvatarFallback>
                         </Avatar>
                         <div>
