@@ -6,7 +6,7 @@
   const types=['Follow-up','Consultation','Routine visit'];
   const recordTypes=['Visit summary','Lab report (fictional)','Care plan (fictional)','Other sample'];
   const roles=['Patient','Clinician','Admin'];
-  const date=()=>new Date().toISOString().slice(0,10);
+  const date=()=>{const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');};
   const initial=()=>({version:2,nextId:20,appointments:[
     {id:1,patient:patients[0],doctor:doctors[0],time:'09:00',type:types[0],date:date()},
     {id:2,patient:patients[1],doctor:doctors[1],time:'10:30',type:types[1],date:date()},

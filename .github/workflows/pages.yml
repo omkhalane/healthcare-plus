@@ -23,6 +23,10 @@ jobs:
           node-version: '22'
       - run: node --check public/demo/demo.js && node --check public/demo/store.js
       - run: node --test tests/public-demo.test.cjs
+      - name: Install isolated browser test runner
+        run: npm install --prefix "$RUNNER_TEMP/healthcare-browser" --no-save --package-lock=false playwright-core@1.56.1
+      - name: Test public demo in Chrome
+        run: NODE_PATH="$RUNNER_TEMP/healthcare-browser/node_modules" CHROME_BIN="$(command -v google-chrome)" node tests/public-demo-browser.cjs
       - name: Prepare static artifact
         run: |
           mkdir -p _site
