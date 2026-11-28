@@ -8,7 +8,7 @@ A Next.js healthcare workflow prototype for exploring patient and clinical-team 
 
 **[Open HealthCare+](https://omkhalane.github.io/healthcare-plus/)** · [Patient demo](https://omkhalane.github.io/healthcare-plus/#patient/overview) · [Clinical demo](https://omkhalane.github.io/healthcare-plus/#clinical/overview)
 
-No account, access code, API key, or environment setup is needed for the static public demo. Switch freely between fictional workspaces, try scheduling with conflict checks, update sample tasks and users, and preview your camera/microphone locally. All changes are temporary; no data is sent to a backend.
+No account, access code, API key, or environment setup is needed for the static public demo. Switch freely between fictional workspaces. Create, edit and download sample records; book/cancel appointments with conflict detection; add tasks and users; save fictional clinical notes; exchange messages between demo roles; and simulate call invitation, acceptance and ending with real local camera/microphone controls. Changes persist in browser localStorage across refreshes and synchronize between tabs on the same origin. No demo data is sent to a backend. Use Settings → Reset all demo data to clear the sandbox.
 
 The same public demo is served locally at `/demo/index.html`. The server-powered Next.js workspaces are separate and still require operator-configured access codes.
 
@@ -16,12 +16,12 @@ The same public demo is served locally at `/demo/index.html`. The server-powered
 
 | Workspace | Available functionality |
 | --- | --- |
-| Patient | Sample dashboard, symptom-education experiment, local camera/microphone preview, medical-records unavailable state |
-| Clinical team | Sample overview, temporary tasks, appointment scheduling, demo user management, local device preview |
+| Patient | Sample dashboard, local fictional records, bookings, messages, simulated calls, symptom education |
+| Clinical team | Sample overview, persistent demo tasks, scheduling, directory, fictional records and notes, messages and simulated calls |
 | Optional AI | Gemini note drafting, symptom education and clinical decision-support experiments; disabled by default |
 | Access | Separate operator-configured workspace codes, signed expiring HTTP-only sessions, server-side route and AI action checks |
 
-The demo does not provide individual accounts, a database, real booking, live chat, remote video calling, prescriptions, clinical records, or clinical validation. Sample edits are in-memory and reset when a page reloads or unmounts. Clinical-team access includes the simulated user-management screen.
+The public demo does not provide individual accounts, a backend database, real booking, remote messaging, remote video calling, prescriptions, real clinical records, or clinical validation. Messages and call states are shared locally between the two demo roles; camera and microphone are previewed locally only. The private Next.js workspace has separate in-memory sample edits. Clinical-team access includes the simulated user-management screen.
 
 ## Run locally
 

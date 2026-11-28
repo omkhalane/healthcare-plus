@@ -21,11 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check public/demo/demo.js
+      - run: node --check public/demo/demo.js && node --check public/demo/store.js
+      - run: node --test tests/public-demo.test.cjs
       - name: Prepare static artifact
         run: |
           mkdir -p _site
-          cp public/demo/index.html public/demo/demo.css public/demo/demo.js public/demo/icon.svg _site/
+          cp public/demo/index.html public/demo/demo.css public/demo/demo.js public/demo/store.js public/demo/icon.svg _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
         with:

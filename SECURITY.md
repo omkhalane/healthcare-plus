@@ -21,4 +21,4 @@ Report vulnerabilities privately to the repository owner; do not publish credent
 
 ## Public static demo
 
-The public demo uses predefined fictional values in browser memory only. It has no privileged account, backend calls, storage, real medical records or AI access. The private server workspaces retain their independent authorization checks. GitHub Pages deploys only the static demo files.
+The public demo uses fictional sample data and user-entered fictional text stored in a versioned, bounded localStorage record. Both sample roles share the same browser data and can synchronize through storage events. There is no privileged account, backend write, real medical-record service or AI access. Chat and call signaling are local simulations; camera/microphone streams are never transmitted or recorded. The local data is not encrypted, is accessible to scripts on the same origin, and must never contain real or identifying medical information. Users can reset sample data in Settings. The private server workspaces retain their independent authorization checks. GitHub Pages deploys only the static demo files.
