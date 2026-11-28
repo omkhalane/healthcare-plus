@@ -1,0 +1,30 @@
+name: Prepare patched dependency lock
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare-lock.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve patched Next.js without executing package scripts
+        run: |
+          cp package-lock.json /tmp/original-lock.json
+          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.29
+          node <<'NODE'
+          const before = require('/tmp/original-lock.json');
+          const after = require('./package-lock.json');
+          const delta = { metadata: Object.fromEntries(Object.entries(after).filter(([k]) => k !== 'packages')), entries: {}, removed: [] };
+          for (const [k, v] of Object.entries(after.packages)) if (JSON.stringify(v) !== JSON.stringify(before.packages[k])) delta.entries[k] = v;
+          for (const k of Object.keys(before.packages)) if (!(k in after.packages)) delta.removed.push(k);
+          const value = Buffer.from(JSON.stringify(delta)).toString('base64');
+          for (let i = 0; i < value.length; i += 3000) console.log('LOCK_DELTA:' + value.slice(i, i + 3000));
+          console.log('LOCK_DELTA_END:' + value.length);
+          NODE
