@@ -19,7 +19,7 @@ const formSchema = z.object({
   medications: z.string().trim().min(1, 'Please enter at least one medication.').max(2000),
   conditions: z.string().trim().min(1, 'Please enter at least one condition.').max(2000),
   labResults: z.string().max(2000).optional(),
-  patientAge: z.coerce.number().int().min(0).max(120),
+  patientAge: z.number().int().min(0).max(120),
   patientGender: z.enum(['male', 'female', 'other']),
 });
 
@@ -123,7 +123,7 @@ export default function ClinicalDecisionSupportPage({ enabled }: { enabled: bool
                     <FormItem>
                       <FormLabel>Patient Age</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="e.g., 58" {...field} />
+                        <Input type="number" min={0} max={120} placeholder="e.g., 58" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.valueAsNumber)} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

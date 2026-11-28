@@ -10,7 +10,7 @@ A Next.js healthcare workflow prototype for exploring patient and clinical-team 
 | --- | --- |
 | Patient | Sample dashboard, symptom-education experiment, local camera/microphone preview, medical-records unavailable state |
 | Clinical team | Sample overview, temporary tasks, appointment scheduling, demo user management, local device preview |
-| Optional AI | Genkit/Gemini note drafting, symptom education and clinical decision-support experiments; disabled by default |
+| Optional AI | Gemini note drafting, symptom education and clinical decision-support experiments; disabled by default |
 | Access | Separate operator-configured workspace codes, signed expiring HTTP-only sessions, server-side route and AI action checks |
 
 The demo does not provide individual accounts, a database, real booking, live chat, remote video calling, prescriptions, clinical records, or clinical validation. Sample edits are in-memory and reset when a page reloads or unmounts. Clinical-team access includes the simulated user-management screen.
@@ -32,11 +32,11 @@ Generate three independent values with `openssl rand -hex 32` and assign them to
 npm run dev
 ```
 
-Open [http://localhost:9002](http://localhost:9002). Select the appropriate workspace and enter its configured code. Optional AI requires `ENABLE_DEMO_AI=true` and a server-only Gemini API key. Do not submit identifying or real medical information to AI.
+Open [http://localhost:9002](http://localhost:9002). Select the appropriate workspace and enter its configured code. Optional AI requires `ENABLE_DEMO_AI=true` and a server-only Gemini API key and a model ID that supports structured output for your project, configured through `GEMINI_MODEL`. Do not submit identifying or real medical information to AI.
 
 ## Stack
 
-Next.js App Router · TypeScript · React · Tailwind CSS · Radix UI · React Hook Form · Zod · Genkit / Google Gemini.
+Next.js App Router · TypeScript · React · Tailwind CSS · Radix UI · React Hook Form · Zod · Google Gemini REST API.
 
 ```text
 src/app/         Landing, access, patient and clinical routes
@@ -51,12 +51,13 @@ docs/            Original project blueprint
 
 ```sh
 npm test
+npm run lint
 npm run typecheck
 npm run build
 npm audit --audit-level=high
 ```
 
-GitHub Actions runs tests, type checking, production build and a dependency audit. The existing lockfile requires a separate dependency-upgrade pass; audit failures must not be ignored.
+GitHub Actions runs session and provider-adapter regression tests, linting, type checking, production build, HTTP smoke tests and a dependency audit. Next.js and its lockfile were updated; unused Firebase and Genkit SDK/CLI packages were removed in favor of a bounded server-side Gemini REST adapter. Audit failures must not be ignored.
 
 ## Deployment and security
 
