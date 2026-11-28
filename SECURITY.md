@@ -18,3 +18,7 @@ HealthCare+ is a fictional-data demonstration. Never use it for real health reco
 - Production use requires individual identity, authorization and access logs, encrypted storage, appropriate data processing agreements, privacy review, retention/deletion, disaster recovery, abuse protection, revocation, clinical validation and independent security review.
 
 Report vulnerabilities privately to the repository owner; do not publish credentials, personal information or exploit details in public issues.
+
+## Public static demo
+
+The public demo uses predefined fictional values in browser memory only. It has no privileged account, backend calls, storage, real medical records or AI access. The private server workspaces retain their independent authorization checks. GitHub Pages deploys only the static demo files.

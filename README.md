@@ -4,6 +4,14 @@ A Next.js healthcare workflow prototype for exploring patient and clinical-team 
 
 > **Demo only.** Not a clinical service, medical device, emergency resource, or production electronic health record. Do not enter real patient information.
 
+## Live public demo
+
+**[Open HealthCare+](https://omkhalane.github.io/healthcare-plus/)** · [Patient demo](https://omkhalane.github.io/healthcare-plus/#patient/overview) · [Clinical demo](https://omkhalane.github.io/healthcare-plus/#clinical/overview)
+
+No account, access code, API key, or environment setup is needed for the static public demo. Switch freely between fictional workspaces, try scheduling with conflict checks, update sample tasks and users, and preview your camera/microphone locally. All changes are temporary; no data is sent to a backend.
+
+The same public demo is served locally at `/demo/index.html`. The server-powered Next.js workspaces are separate and still require operator-configured access codes.
+
 ## Features
 
 | Workspace | Available functionality |
@@ -39,6 +47,7 @@ Open [http://localhost:9002](http://localhost:9002). Select the appropriate work
 Next.js App Router · TypeScript · React · Tailwind CSS · Radix UI · React Hook Form · Zod · Google Gemini REST API.
 
 ```text
+public/demo/     Standalone credential-free GitHub Pages demo
 src/app/         Landing, access, patient and clinical routes
 src/components/  Shared workspace shell, navigation and UI primitives
 src/lib/         Session integrity, role checks and request limits
@@ -61,6 +70,6 @@ GitHub Actions runs session and provider-adapter regression tests, linting, type
 
 ## Deployment and security
 
-This app needs a Node.js server for authentication and server actions; GitHub Pages cannot host these features. Configure secrets in the host, serve over HTTPS, and restrict demo access. Do not publish the access codes. See [SECURITY.md](SECURITY.md) for limitations and required production work. There is no claim of HIPAA or other regulatory compliance.
+GitHub Pages hosts the static public demo from `public/demo/` using the Pages workflow. It cannot host authentication, server actions or Gemini API calls. The full Next.js app needs a Node.js server for those features. Configure secrets in the host, serve over HTTPS, and restrict demo access. Do not publish the access codes. See [SECURITY.md](SECURITY.md) for limitations and required production work. There is no claim of HIPAA or other regulatory compliance.
 
 [Source repository](https://github.com/omkhalane/healthcare-plus)

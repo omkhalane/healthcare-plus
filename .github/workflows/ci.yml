@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: node --check public/demo/demo.js
       - run: npm test
       - run: npm run lint
       - run: npm run typecheck

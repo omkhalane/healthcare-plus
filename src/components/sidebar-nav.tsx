@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { GitHubLink } from '@/components/github-link';
 import { usePathname } from 'next/navigation';
 import { Activity, CalendarDays, ClipboardList, FileText, LayoutDashboard, ShieldAlert, Stethoscope, Users, Video } from 'lucide-react';
 import { SidebarContent, SidebarHeader, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, useSidebar } from '@/components/ui/sidebar';
@@ -29,6 +30,6 @@ export function SidebarNav({ role }: { role: Role }) {
     <SidebarContent><SidebarGroup><SidebarGroupLabel>{role === 'patient' ? 'Patient workspace' : 'Clinical workspace'}</SidebarGroupLabel><SidebarMenu>
       {(role === 'patient' ? patientLinks : adminLinks).map(({href,label,icon:Icon}) => <SidebarMenuItem key={href}><SidebarMenuButton asChild isActive={pathname === href}><Link href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => { if (isMobile) setOpenMobile(false); }}><Icon /><span>{label}</span></Link></SidebarMenuButton></SidebarMenuItem>)}
     </SidebarMenu></SidebarGroup></SidebarContent>
-    <SidebarFooter className="p-4 text-xs leading-relaxed text-muted-foreground">Educational demo<br/><a className="underline underline-offset-4" href="https://github.com/omkhalane/healthcare-plus">Source on GitHub</a></SidebarFooter>
+    <SidebarFooter className="p-4 text-xs leading-relaxed text-muted-foreground">Educational demo<br/><GitHubLink className="hover:text-primary" label="Source on GitHub" /></SidebarFooter>
   </>;
 }
