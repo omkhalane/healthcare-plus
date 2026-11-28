@@ -44,3 +44,21 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 firestore-debug.log
+
+# Local credentials, developer config and test/deployment artifacts
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.npmrc
+.netrc
+credentials.json
+service-account*.json
+serviceAccount*.json
+*.secret
+/_site/
+/test-results/
+/playwright-report/
+/gitleaks*.json
+/gitleaks*.sarif

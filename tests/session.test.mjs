@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createToken, verifyToken, SESSION_SECONDS, safeEqual } from '../src/lib/session-token.ts';
+import { createToken, verifyToken, SESSION_SECONDS, safeEqual, validDemoConfig } from '../src/lib/session-token.ts';
 import { takeAttempt } from '../src/lib/rate-limit.ts';
 
 const secret = 'test-only-'.repeat(4), now = 1_700_000_000_000;
@@ -26,4 +26,15 @@ test('limiter blocks excess attempts and resets after expiry', () => {
   assert.equal(takeAttempt('test', 2, 100, now), true);
   assert.equal(takeAttempt('test', 2, 100, now), false);
   assert.equal(takeAttempt('test', 2, 100, now + 100), true);
+});
+
+test('rejects shared signing secrets, duplicate or oversized access codes', () => {
+  const a = 'a'.repeat(32), b = 'b'.repeat(32), c = 'c'.repeat(32);
+  assert.equal(validDemoConfig(a,b,c), true);
+  assert.equal(validDemoConfig(a,a,c), false);
+  assert.equal(validDemoConfig(a,b,a), false);
+  assert.equal(validDemoConfig(a,b,b), false);
+  assert.equal(validDemoConfig(a,'short',c), false);
+  assert.equal(validDemoConfig(a,b,'x'.repeat(257)), false);
+  assert.equal(verifyToken(createToken('admin',a,now+10000),a,now), null);
 });

@@ -27,3 +27,17 @@ test('provider adapter rejects incomplete, malformed or oversized outputs and in
   ]) await assert.rejects(generateJSON(options, async () => Response.json({ candidates: [candidate] })));
   assert.equal(validGeminiModel('https://evil.example'), false);
 });
+
+test('oversized streamed response is cancelled before further reads', async () => {
+  let cancelled = false;
+  const stream = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(200001)); },
+    cancel() { cancelled = true; }
+  });
+  await assert.rejects(generateJSON(options, async () => new Response(stream)), /could not be read safely/);
+  assert.equal(cancelled, true);
+});
+test('invalid provider body does not appear in error messages', async () => {
+  const marker = 'fictional internal provider diagnostic';
+  await assert.rejects(generateJSON(options, async () => new Response(marker)), error => !error.message.includes(marker));
+});

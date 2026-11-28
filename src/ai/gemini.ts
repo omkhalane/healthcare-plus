@@ -17,7 +17,7 @@ function providerSchema(value: unknown): unknown {
 }
 
 export async function generateJSON<T>(options: { instructions: string; input: unknown; schema: z.ZodType<T>; maxTokens?: number }, fetcher: typeof fetch = fetch): Promise<T> {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_MODEL || '';
   if (!apiKey || !validGeminiModel(model)) throw new Error('AI is not configured');
   const request = await fetcher('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
@@ -31,10 +31,33 @@ export async function generateJSON<T>(options: { instructions: string; input: un
     }),
   });
   if (!request.ok) throw new Error('AI provider unavailable');
-  const raw = await request.text();
-  if (raw.length > 200_000) throw new Error('AI response exceeded the size limit');
-  const candidate = providerResponse.parse(JSON.parse(raw)).candidates[0];
-  if (!candidate || candidate.finishReason !== 'STOP') throw new Error('AI did not return a complete response');
-  const output = candidate.content.parts.filter(part => !part.thought).map(part => part.text || '').join('');
-  return options.schema.parse(JSON.parse(output));
+  // Enforce the byte limit while streaming, not after allocating an unbounded response.
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error('AI response unavailable');
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let raw = '', bytes = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > 200_000) throw new Error('AI response exceeded the size limit');
+      raw += decoder.decode(value, { stream: true });
+    }
+    raw += decoder.decode();
+  } catch {
+    await reader.cancel().catch(() => {});
+    throw new Error('AI response could not be read safely');
+  } finally {
+    reader.releaseLock();
+  }
+  // Never expose provider response bodies or parser diagnostics to the caller.
+  try {
+    const candidate = providerResponse.parse(JSON.parse(raw)).candidates[0];
+    if (!candidate || candidate.finishReason !== 'STOP') throw new Error('Incomplete response');
+    const output = candidate.content.parts.filter(part => !part.thought).map(part => part.text || '').join('');
+    return options.schema.parse(JSON.parse(output));
+  } catch {
+    throw new Error('AI response failed validation');
+  }
 }

@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { createToken, verifyToken, SESSION_SECONDS, safeEqual, type Role } from './session-token';
+import { createToken, verifyToken, SESSION_SECONDS, safeEqual, validDemoConfig, isRole, type Role } from './session-token';
 
 const COOKIE = 'healthcare_demo_session';
 const secret = () => process.env.SESSION_SECRET || '';
@@ -8,11 +8,11 @@ const accessCode = (role: Role) => role === 'admin' ? process.env.DEMO_CLINICIAN
 
 export function demoConfigured() {
   const patient = accessCode('patient') || '', clinician = accessCode('admin') || '';
-  return secret().length >= 32 && patient.length >= 16 && clinician.length >= 16 && patient !== clinician;
+  return validDemoConfig(secret(), patient, clinician);
 }
 
 export async function startSession(role: Role, code: string) {
-  if (!demoConfigured() || code.length > 256 || !safeEqual(code, accessCode(role) || '')) return false;
+  if (!isRole(role) || !demoConfigured() || code.length > 256 || !safeEqual(code, accessCode(role) || '')) return false;
   (await cookies()).set(COOKIE, createToken(role, secret()), {
     httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/', maxAge: SESSION_SECONDS,
   });

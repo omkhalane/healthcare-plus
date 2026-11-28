@@ -4,7 +4,7 @@ import { takeAttempt } from './rate-limit';
 import type { Role } from './session-token';
 
 export function demoAIEnabled() {
-  return process.env.ENABLE_DEMO_AI === 'true' && Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY) && validGeminiModel(process.env.GEMINI_MODEL || '');
+  return process.env.ENABLE_DEMO_AI === 'true' && Boolean(process.env.GEMINI_API_KEY) && validGeminiModel(process.env.GEMINI_MODEL || '');
 }
 
 export async function requireDemoAI(role: Role) {

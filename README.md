@@ -1,75 +1,146 @@
-# HealthCare+
+<div align="center">
+  <img src="public/demo/icon.svg" alt="HealthCare+ logo" width="76" height="76">
 
-A Next.js healthcare workflow prototype for exploring patient and clinical-team interfaces with fictional data.
+  # HealthCare+
 
-> **Demo only.** Not a clinical service, medical device, emergency resource, or production electronic health record. Do not enter real patient information.
+  **An interactive healthcare workflow prototype**
 
-## Live public demo
+  Explore patient and clinical-team workflows with fictional data, browser-local persistence, and no account or backend setup required.
 
-**[Open HealthCare+](https://omkhalane.github.io/healthcare-plus/)** · [Patient demo](https://omkhalane.github.io/healthcare-plus/#patient/overview) · [Clinical demo](https://omkhalane.github.io/healthcare-plus/#clinical/overview)
+  [Live demo](https://omkhalane.github.io/healthcare-plus/) · [Patient workspace](https://omkhalane.github.io/healthcare-plus/#patient/overview) · [Clinical workspace](https://omkhalane.github.io/healthcare-plus/#clinical/overview)
 
-No account, access code, API key, or environment setup is needed for the static public demo. Switch freely between fictional workspaces. Create, edit and download sample records; book/cancel appointments with conflict detection; add tasks and users; save fictional clinical notes; exchange messages between demo roles; and simulate call invitation, acceptance and ending with real local camera/microphone controls. Changes persist in browser localStorage across refreshes and synchronize between tabs on the same origin. No demo data is sent to a backend. Use Settings → Reset all demo data to clear the sandbox.
+  [![Build & tests](https://github.com/omkhalane/healthcare-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/omkhalane/healthcare-plus/actions/workflows/ci.yml)
+  [![Deploy](https://github.com/omkhalane/healthcare-plus/actions/workflows/pages.yml/badge.svg)](https://github.com/omkhalane/healthcare-plus/actions/workflows/pages.yml)
+  [![Secret scanning](https://github.com/omkhalane/healthcare-plus/actions/workflows/secrets.yml/badge.svg)](https://github.com/omkhalane/healthcare-plus/actions/workflows/secrets.yml)
 
-The same public demo is served locally at `/demo/index.html`. The server-powered Next.js workspaces are separate and still require operator-configured access codes.
+</div>
 
-## Features
+> **Educational prototype.** All data must be fictional. This project is not a medical service, electronic health record, medical device, or emergency resource.
 
-| Workspace | Available functionality |
+## Overview
+
+HealthCare+ brings together common healthcare interface patterns in two connected demo workspaces. The public website is a fully client-side sandbox; appointments, sample records, messages, users and notes can be created and modified without sending them to a backend. The separate Next.js application demonstrates server-protected workspaces and optional Gemini experiments.
+
+## Explore the demo
+
+| Feature | Patient | Clinical team |
+| :--- | :---: | :---: |
+| Dashboard and sample appointments | ✓ | ✓ |
+| Booking, cancellation and conflict detection | ✓ | ✓ |
+| Create, edit, download and delete fictional records | ✓ | ✓ |
+| Local two-role messaging | ✓ | ✓ |
+| Simulated call invitations and local device preview | ✓ | ✓ |
+| Symptom discussion checklist | ✓ | — |
+| Task and demo user management | — | ✓ |
+| Clinical note drafts and SOAP template | — | ✓ |
+| Decision-support discussion checklist | — | ✓ |
+| Reset local demo data | ✓ | ✓ |
+
+**Try a complete workflow:** open the patient workspace, create a fictional record or send a message, then open the clinical workspace in another tab. Changes synchronize between tabs on the same browser and origin. Refresh the page to verify persistence. In Virtual visit, invite from one role and accept from the other; camera and microphone preview remain local.
+
+### Where is data stored?
+
+The public demo uses a versioned, bounded `localStorage` entry, not cookies, a database or an application backend. No registration or API credentials are required. Both roles intentionally share the same sandbox. Clear it under **Settings → Reset all demo data**. Browser storage is unencrypted, origin-scoped and is not a security boundary; never enter real patient or identifying information.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    P[Patient demo] --> S[Browser-local state]
+    C[Clinical demo] --> S
+    S --> L[localStorage]
+    S --> T[Same-origin tab synchronization]
+    P --> M[Local camera / microphone]
+    C --> M
+    subgraph Public GitHub Pages
+      P
+      C
+      S
+      L
+      T
+      M
+    end
+    N[Separate Next.js server] --> A[Signed sessions and role checks]
+    A --> G[Optional Gemini REST adapter]
+```
+
+| Component | Technology |
 | --- | --- |
-| Patient | Sample dashboard, local fictional records, bookings, messages, simulated calls, symptom education |
-| Clinical team | Sample overview, persistent demo tasks, scheduling, directory, fictional records and notes, messages and simulated calls |
-| Optional AI | Gemini note drafting, symptom education and clinical decision-support experiments; disabled by default |
-| Access | Separate operator-configured workspace codes, signed expiring HTTP-only sessions, server-side route and AI action checks |
+| Public demo | HTML, CSS, JavaScript, Web Storage, MediaDevices |
+| Server prototype | Next.js App Router, React, TypeScript |
+| Design system | Tailwind CSS, Radix UI, Lucide |
+| Validation | Zod, bounded browser state validation |
+| Automation | GitHub Actions, Chrome browser tests, npm audit, Gitleaks |
 
-The public demo does not provide individual accounts, a backend database, real booking, remote messaging, remote video calling, prescriptions, real clinical records, or clinical validation. Messages and call states are shared locally between the two demo roles; camera and microphone are previewed locally only. The private Next.js workspace has separate in-memory sample edits. Clinical-team access includes the simulated user-management screen.
+## Local development
 
-## Run locally
-
-Use Node.js 22 and npm.
+Requirements: Node.js 22 and npm.
 
 ```sh
 git clone https://github.com/omkhalane/healthcare-plus.git
 cd healthcare-plus
 npm ci
-cp .env.example .env.local
-```
-
-Generate three independent values with `openssl rand -hex 32` and assign them to `SESSION_SECRET`, `DEMO_PATIENT_CODE` and `DEMO_CLINICIAN_CODE` in `.env.local`. Both codes must be different and at least 16 characters; the signing secret must be at least 32 characters. The app refuses workspace access without valid configuration.
-
-```sh
 npm run dev
 ```
 
-Open [http://localhost:9002](http://localhost:9002). Select the appropriate workspace and enter its configured code. Optional AI requires `ENABLE_DEMO_AI=true` and a server-only Gemini API key and a model ID that supports structured output for your project, configured through `GEMINI_MODEL`. Do not submit identifying or real medical information to AI.
+Open [localhost:9002](http://localhost:9002) for the landing page, or [localhost:9002/demo/index.html](http://localhost:9002/demo/index.html) for the public demo. No environment variables are needed for the public demo.
 
-## Stack
+### Optional private Next.js workspace
 
-Next.js App Router · TypeScript · React · Tailwind CSS · Radix UI · React Hook Form · Zod · Google Gemini REST API.
+Copy `.env.example` to `.env.local`. Generate three independent random values using `openssl rand -hex 32` and configure:
+
+| Variable | Purpose |
+| --- | --- |
+| `SESSION_SECRET` | Server-only signing secret, at least 32 characters |
+| `DEMO_PATIENT_CODE` | Private patient workspace code, at least 16 characters |
+| `DEMO_CLINICIAN_CODE` | Distinct clinical workspace code, at least 16 characters |
+| `ENABLE_DEMO_AI` | Defaults to false |
+| `GEMINI_API_KEY` | Optional server-only provider credential |
+| `GEMINI_MODEL` | Optional supported Gemini model ID |
+
+All three access/signing values must differ and must not exceed 256 characters. Keep them private. Restart the server after changes. Use the private workspace link on the home page, enter the corresponding code, and use fictional data only. The private Next.js screens have separate in-memory data; they do not share the public demo's browser storage. AI calls are optional, role-checked and disabled by default.
+
+## Repository layout
 
 ```text
-public/demo/     Standalone credential-free GitHub Pages demo
-src/app/         Landing, access, patient and clinical routes
-src/components/  Shared workspace shell, navigation and UI primitives
-src/lib/         Session integrity, role checks and request limits
-src/ai/          Optional server-side AI flows
-tests/           Session and rate-limit regression tests
-docs/            Original project blueprint
+public/demo/      Static public website and browser state store
+src/app/          Next.js landing, access and role-protected routes
+src/components/   Shared UI and local device preview
+src/lib/          Session integrity, role authorization and rate limits
+src/ai/           Optional server-side Gemini REST adapter
+tests/            Unit, HTTP smoke and Chrome interaction tests
+.github/workflows/ Verification, secret scanning and Pages deployment
+docs/             Original project blueprint
 ```
 
-## Verification
+## Quality checks
 
 ```sh
 npm test
+node --test tests/public-demo.test.cjs
 npm run lint
 npm run typecheck
 npm run build
-npm audit --audit-level=high
+npm audit --audit-level=low
 ```
 
-GitHub Actions runs session and provider-adapter regression tests, linting, type checking, production build, HTTP smoke tests and a dependency audit. Next.js and its lockfile were updated; unused Firebase and Genkit SDK/CLI packages were removed in favor of a bounded server-side Gemini REST adapter. Audit failures must not be ignored.
+GitHub Actions additionally verifies production route authorization, demo persistence, cross-tab records and messages, appointment conflicts, simulated calls, device controls and reset behavior. Gitleaks scans reachable Git history and current files with secret output redacted.
 
-## Deployment and security
+## Deployment
 
-GitHub Pages hosts the static public demo from `public/demo/` using the Pages workflow. It cannot host authentication, server actions or Gemini API calls. The full Next.js app needs a Node.js server for those features. Configure secrets in the host, serve over HTTPS, and restrict demo access. Do not publish the access codes. See [SECURITY.md](SECURITY.md) for limitations and required production work. There is no claim of HIPAA or other regulatory compliance.
+The [public website](https://omkhalane.github.io/healthcare-plus/) is deployed from `main` through GitHub Actions. The workflow tests the demo and uploads only an explicit allowlist of static assets from `public/demo/`. The build job has read-only permissions; only the deployment job can publish to Pages.
 
-[Source repository](https://github.com/omkhalane/healthcare-plus)
+For self-hosting the separate Next.js app, use a Node.js host over HTTPS and inject secrets through its environment configuration. GitHub Pages cannot run server actions or the Gemini adapter.
+
+## Security and limitations
+
+- Public demo: no backend writes, no remote call transport, no real identity or clinical records.
+- Private prototype: signed expiring HttpOnly sessions, server-side role checks, bounded inputs, limited provider requests and security headers.
+- Local storage is unencrypted and shared on the same origin. Do not enter private or medical information.
+- No claim of clinical validation, HIPAA compliance, production-grade identity, or real telehealth functionality.
+
+See [SECURITY.md](SECURITY.md) for reporting and deployment limitations. Never commit API keys, passwords, access codes or private records.
+
+---
+
+Built as an educational software engineering project. [View source](https://github.com/omkhalane/healthcare-plus) · [Report an issue](https://github.com/omkhalane/healthcare-plus/issues)

@@ -5,26 +5,24 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: healthcare-pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --check public/demo/demo.js && node --check public/demo/store.js
       - run: node --test tests/public-demo.test.cjs
       - name: Install isolated browser test runner
-        run: npm install --prefix "$RUNNER_TEMP/healthcare-browser" --no-save --package-lock=false playwright-core@1.56.1
+        run: npm install --prefix "$RUNNER_TEMP/healthcare-browser" --ignore-scripts --no-save --package-lock=false playwright-core@1.56.1
       - name: Test public demo in Chrome
         run: NODE_PATH="$RUNNER_TEMP/healthcare-browser/node_modules" CHROME_BIN="$(command -v google-chrome)" node tests/public-demo-browser.cjs
       - name: Prepare static artifact
@@ -32,12 +30,21 @@ jobs:
           mkdir -p _site
           cp public/demo/index.html public/demo/demo.css public/demo/demo.js public/demo/store.js public/demo/icon.svg _site/
           touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
