@@ -1,3 +1,5 @@
+import { requirePageRole } from '@/lib/session';
 import { DevicePreview } from '@/components/device-preview';
 
-export default function Page() { return <DevicePreview />; }
+export default async function Page() {
+  await requirePageRole('admin'); return <DevicePreview />; }

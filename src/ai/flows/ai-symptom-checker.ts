@@ -3,7 +3,7 @@
  * @fileOverview This file defines the AI symptom checker flow.
  *
  * It includes:
- * - `checkSymptoms` - A function that takes patient symptoms as input and returns an assessment of urgency and suggested next steps.
+ * - `checkSymptoms` - A function that takes patient symptoms as input and returns fictional educational discussion topics.
  * - `SymptomCheckerInput` - The input type for the `checkSymptoms` function.
  * - `SymptomCheckerOutput` - The return type for the `checkSymptoms` function.
  */
